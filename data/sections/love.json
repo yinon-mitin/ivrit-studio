@@ -1,0 +1,27 @@
+{
+  "id": "love",
+  "title": {"en": "Love", "ru": "Любовь"},
+  "icon": "אַהֲבָה",
+  "view": "list",
+  "nikudToggle": true,
+  "groups": [
+    {"id": "words", "title": {"en": "Words of love", "ru": "Слова о любви"}},
+    {"id": "describing", "title": {"en": "Describing", "ru": "Какой"}},
+    {"id": "sentences", "title": {"en": "Sentences", "ru": "Фразы"}}
+  ],
+  "items": [
+    {"id": "love.ahava", "he": "אַהֲבָה", "translit": "Ahava", "en": "love", "ru": "любовь", "group": "words", "emoji": "❤️", "note": {"en": "The verb “to love” is le'ehov (ani ohev, ani ohevet) — see Verbs.", "ru": "Глагол «любить» — le'ehov (ani ohev, ani ohevet) — см. «Глаголы»."}, "verified": false},
+    {"id": "love.lev", "he": "לֵב", "translit": "Lev", "en": "heart", "ru": "сердце", "group": "words", "emoji": "💗", "related": [{"he": "לְבָבוֹת", "translit": "Levavot", "en": "heart (pl.)", "ru": "сердце (мн.)"}], "verified": false},
+    {"id": "love.neshika", "he": "נְשִׁיקָה", "translit": "Neshika", "en": "kiss", "ru": "поцелуй", "group": "words", "emoji": "💋", "related": [{"he": "נְשִׁיקוֹת", "translit": "Neshikot", "en": "kiss (pl.)", "ru": "поцелуй (мн.)"}], "verified": false},
+    {"id": "love.khibuk", "he": "חִבּוּק", "translit": "Khibuk", "en": "hug", "ru": "объятие", "group": "words", "emoji": "🤗", "related": [{"he": "חִבּוּקִים", "translit": "Khibukim", "en": "hug (pl.)", "ru": "объятие (мн.)"}], "verified": false},
+    {"id": "love.gaagu-im", "he": "גַּעְגּוּעִים", "translit": "Ga'agu'im", "en": "longing, missing someone", "ru": "тоска, скучание", "group": "words", "note": {"en": "Used in the plural: ga'agu'im, “missing you”.", "ru": "Используется во множественном числе: ga'agu'im — «скучаю»."}, "verified": false},
+    {"id": "love.pgisha", "he": "פְּגִישָׁה", "translit": "Pgisha", "en": "date, meeting", "ru": "свидание, встреча", "group": "words", "related": [{"he": "פְּגִישׁוֹת", "translit": "Pgishot", "en": "date, meeting (pl.)", "ru": "свидание, встреча (мн.)"}], "verified": false},
+    {"id": "love.zug", "he": "זוּג", "translit": "Zug", "en": "couple, pair", "ru": "пара", "group": "words", "related": [{"he": "זוּגוֹת", "translit": "Zugot", "en": "couple (pl.)", "ru": "пара (мн.)"}], "verified": false},
+    {"id": "love.khatuna", "he": "חֲתֻנָּה", "translit": "Khatuna", "en": "wedding", "ru": "свадьба", "group": "words", "related": [{"he": "חֲתֻנּוֹת", "translit": "Khatunot", "en": "wedding (pl.)", "ru": "свадьба (мн.)"}], "verified": false},
+    {"id": "love.taba-at", "he": "טַבַּעַת", "translit": "Taba'at", "en": "ring", "ru": "кольцо", "group": "words", "emoji": "💍", "related": [{"he": "טַבָּעוֹת", "translit": "Taba'ot", "en": "ring (pl.)", "ru": "кольцо (мн.)"}], "verified": false},
+    {"id": "love.ahuv", "he": "אָהוּב", "translit": "Ahuv", "en": "beloved, dear (m.)", "ru": "любимый (м.)", "group": "describing", "forms": {"ms": "אָהוּב", "fs": "אֲהוּבָה"}, "related": [{"he": "אֲהוּבָה", "translit": "Ahuva", "en": "beloved, dear (f.)", "ru": "любимая (ж.)"}], "verified": false},
+    {"id": "love.romanti", "he": "רוֹמַנְטִי", "translit": "Romanti", "en": "romantic (m.)", "ru": "романтичный (м.)", "group": "describing", "forms": {"ms": "רוֹמַנְטִי", "fs": "רוֹמַנְטִית"}, "related": [{"he": "רוֹמַנְטִית", "translit": "Romantit", "en": "romantic (f.)", "ru": "романтичная (ж.)"}], "verified": false},
+    {"id": "love.ani-ohev-otakh", "he": "אֲנִי אוֹהֵב אוֹתָךְ", "translit": "Ani ohev otakh", "en": "I love you (a man to a woman)", "ru": "я люблю тебя (мужчина — женщине)", "group": "sentences", "verified": false},
+    {"id": "love.ani-ohevet-otkha", "he": "אֲנִי אוֹהֶבֶת אוֹתְךָ", "translit": "Ani ohevet otkha", "en": "I love you (a woman to a man)", "ru": "я люблю тебя (женщина — мужчине)", "group": "sentences", "verified": false}
+  ]
+}

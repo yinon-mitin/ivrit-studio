@@ -82,7 +82,7 @@ Node 26 is used for development (`node:test` with built-in coverage). Nothing is
 Content lives in `data/`. The **Data Contract** section of [`SPEC.md`](SPEC.md) is all the context needed.
 
 - **New entry:** add it to `data/sections/<id>.json`. In a section with groups, give it a `group`. Ids are `<section>.<slug>` and are never renamed. New entries are `"verified": false`.
-- **New section:** add `data/sections/<id>.json` and put its id in the `sections` of one part in `data/index.json`.
+- **New section:** add `data/sections/<id>.json` and put its id in the `sections` of one part in `data/index.json`. Sections go in the Hebrew alphabet of their `icon` (the validator checks it); only the Reading part keeps its teaching order.
 - Run `node scripts/validate.mjs`, then `npm run check:task`, then commit the data alone and push.
 
 ### Checking nikud

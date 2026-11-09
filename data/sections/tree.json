@@ -1,0 +1,33 @@
+{
+  "id": "tree",
+  "title": {"en": "Trees", "ru": "Деревья"},
+  "icon": "עֵץ",
+  "view": "list",
+  "nikudToggle": true,
+  "groups": [
+    {"id": "parts", "title": {"en": "Parts of a tree", "ru": "Части дерева"}},
+    {"id": "kinds", "title": {"en": "Kinds of trees", "ru": "Виды деревьев"}},
+    {"id": "nearby", "title": {"en": "Around the tree", "ru": "Рядом с деревом"}}
+  ],
+  "items": [
+    {"id": "tree.ets", "he": "עֵץ", "translit": "Ets", "en": "tree", "ru": "дерево", "group": "parts", "emoji": "🌳", "related": [{"he": "עֵצִים", "translit": "Etzim", "en": "tree (pl.)", "ru": "дерево (мн.)"}], "verified": false},
+    {"id": "tree.shoresh", "he": "שֹׁרֶשׁ", "translit": "Shoresh", "en": "root", "ru": "корень", "group": "parts", "related": [{"he": "שָׁרָשִׁים", "translit": "Sharashim", "en": "root (pl.)", "ru": "корень (мн.)"}], "note": {"en": "The same word names the root of a Hebrew verb: k-t-v is the shoresh of kotev.", "ru": "То же слово — корень глагола: к-т-в — shoresh слова kotev."}, "verified": false},
+    {"id": "tree.geza", "he": "גֶּזַע", "translit": "Geza", "en": "trunk", "ru": "ствол", "group": "parts", "related": [{"he": "גְּזָעִים", "translit": "Gze'im", "en": "trunk (pl.)", "ru": "ствол (мн.)"}], "verified": false},
+    {"id": "tree.anaf", "he": "עָנָף", "translit": "Anaf", "en": "branch", "ru": "ветка", "group": "parts", "related": [{"he": "עֲנָפִים", "translit": "Anafim", "en": "branch (pl.)", "ru": "ветка (мн.)"}], "verified": false},
+    {"id": "tree.ale", "he": "עָלֶה", "translit": "Ale", "en": "leaf", "ru": "лист", "group": "parts", "emoji": "🍃", "related": [{"he": "עָלִים", "translit": "Alim", "en": "leaf (pl.)", "ru": "лист (мн.)"}], "verified": false},
+    {"id": "tree.perakh", "he": "פֶּרַח", "translit": "Perakh", "en": "flower", "ru": "цветок", "group": "parts", "emoji": "🌸", "related": [{"he": "פְּרָחִים", "translit": "Prakhim", "en": "flower (pl.)", "ru": "цветок (мн.)"}], "verified": false},
+    {"id": "tree.pri", "he": "פְּרִי", "translit": "Pri", "en": "fruit", "ru": "плод, фрукт", "group": "parts", "related": [{"he": "פֵּרוֹת", "translit": "Perot", "en": "fruit (pl.)", "ru": "плод, фрукт (мн.)"}], "verified": false},
+    {"id": "tree.zera", "he": "זֶרַע", "translit": "Zera", "en": "seed", "ru": "семя", "group": "parts", "emoji": "🌱", "related": [{"he": "זְרָעִים", "translit": "Zra'im", "en": "seed (pl.)", "ru": "семя (мн.)"}], "verified": false},
+    {"id": "tree.klipa", "he": "קְלִיפָּה", "translit": "Klipa", "en": "bark, peel", "ru": "кора, кожура", "group": "parts", "related": [{"he": "קְלִיפּוֹת", "translit": "Klipot", "en": "bark, peel (pl.)", "ru": "кора, кожура (мн.)"}], "verified": false},
+    {"id": "tree.dekel", "he": "דֶּקֶל", "translit": "Dekel", "en": "palm tree", "ru": "пальма", "group": "kinds", "emoji": "🌴", "related": [{"he": "דְּקָלִים", "translit": "Dkalim", "en": "palm tree (pl.)", "ru": "пальма (мн.)"}], "verified": false},
+    {"id": "tree.oren", "he": "אֹרֶן", "translit": "Oren", "en": "pine", "ru": "сосна", "group": "kinds", "emoji": "🌲", "verified": false},
+    {"id": "tree.erez", "he": "אֶרֶז", "translit": "Erez", "en": "cedar", "ru": "кедр", "group": "kinds", "related": [{"he": "אֲרָזִים", "translit": "Arazim", "en": "cedar (pl.)", "ru": "кедр (мн.)"}], "verified": false},
+    {"id": "tree.alon", "he": "אַלּוֹן", "translit": "Alon", "en": "oak", "ru": "дуб", "group": "kinds", "related": [{"he": "אַלּוֹנִים", "translit": "Alonim", "en": "oak (pl.)", "ru": "дуб (мн.)"}], "verified": false},
+    {"id": "tree.zayit", "he": "זַיִת", "translit": "Zayit", "en": "olive (tree)", "ru": "маслина, оливковое дерево", "group": "kinds", "emoji": "🫒", "related": [{"he": "זֵיתִים", "translit": "Zeitim", "en": "olive (pl.)", "ru": "маслина (мн.)"}], "verified": false},
+    {"id": "tree.rimon", "he": "רִמּוֹן", "translit": "Rimon", "en": "pomegranate (tree)", "ru": "гранат (дерево)", "group": "kinds", "related": [{"he": "רִמּוֹנִים", "translit": "Rimonim", "en": "pomegranate (pl.)", "ru": "гранат (мн.)"}], "verified": false},
+    {"id": "tree.shaked", "he": "שָׁקֵד", "translit": "Shaked", "en": "almond (tree)", "ru": "миндаль (дерево)", "group": "kinds", "related": [{"he": "שְׁקֵדִים", "translit": "Shkedim", "en": "almond (pl.)", "ru": "миндаль (мн.)"}], "verified": false},
+    {"id": "tree.yaar", "he": "יַעַר", "translit": "Ya'ar", "en": "forest", "ru": "лес", "group": "nearby", "related": [{"he": "יְעָרוֹת", "translit": "Ye'arot", "en": "forest (pl.)", "ru": "лес (мн.)"}], "verified": false},
+    {"id": "tree.tzel", "he": "צֵל", "translit": "Tzel", "en": "shade", "ru": "тень", "group": "nearby", "verified": false},
+    {"id": "tree.adama", "he": "אֲדָמָה", "translit": "Adama", "en": "earth, soil", "ru": "земля, почва", "group": "nearby", "verified": false}
+  ]
+}

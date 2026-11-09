@@ -168,6 +168,35 @@ describe('validateAll', () => {
     assert.ok(hasError(validateAll(data({ index: { parts: [part({ sections: 'countries' })] } })), /part words: sections must be an array/));
   });
 
+  describe('section order', () => {
+    const icons = (...pairs) => ({
+      index: { parts: [part({ sections: pairs.map(([id]) => id) })] },
+      sections: Object.fromEntries(pairs.map(([id, icon]) => [id, section({ id, icon, items: [entry('france', { id: `${id}.france` })] })])),
+    });
+
+    it('accepts a part whose sections follow the Hebrew alphabet of their icons, ignoring nikud', () => {
+      const report = validateAll(icons(['love', 'אַהֲבָה'], ['numbers', 'אַחַת'], ['sizes', 'גֹּדֶל']));
+      assert.deepEqual(report.errors, []);
+    });
+
+    it('rejects a part whose sections are out of Hebrew order, naming the first one out of place', () => {
+      const report = validateAll(icons(['numbers', 'אַחַת'], ['love', 'אַהֲבָה']));
+      assert.ok(hasError(report, /part words: section "love" .*before "numbers"/));
+    });
+
+    it('leaves the reading part in its teaching order', () => {
+      const data = icons(['numbers', 'אַחַת'], ['love', 'אַהֲבָה']);
+      data.index.parts[0].id = 'reading';
+      assert.deepEqual(validateAll(data).errors, []);
+    });
+
+    it('skips a section with no icon', () => {
+      const data = icons(['numbers', 'אַחַת'], ['love', 'אַהֲבָה']);
+      delete data.sections.love.icon;
+      assert.deepEqual(validateAll(data).errors, []);
+    });
+  });
+
   it('rejects a section whose id does not match its file name', () => {
     const report = validateAll(data({ sections: { countries: section({ id: 'lands' }) } }));
     assert.ok(hasError(report, /sections\/countries\.json: id is "lands"/));

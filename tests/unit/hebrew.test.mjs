@@ -1,6 +1,6 @@
 import { describe, it } from 'node:test';
 import assert from 'node:assert/strict';
-import { stripNikud, isHebrew, displayHe } from '../../assets/js/core/hebrew.js';
+import { stripNikud, isHebrew, displayHe, compareHebrew } from '../../assets/js/core/hebrew.js';
 
 describe('stripNikud', () => {
   it('removes vowel points and the shin dot', () => {
@@ -81,5 +81,28 @@ describe('displayHe', () => {
 
   it('strips he when nikud is off and there is no plain', () => {
     assert.equal(displayHe({ he: 'שָׁלוֹם' }, false), 'שלום');
+  });
+});
+
+describe('compareHebrew', () => {
+  it('orders by the Hebrew alphabet, aleph first and tav last', () => {
+    assert.ok(compareHebrew('אבל', 'בית') < 0);
+    assert.ok(compareHebrew('תא', 'שלום') > 0);
+    assert.equal(compareHebrew('בית', 'בית'), 0);
+  });
+
+  it('ignores nikud, geresh and gershayim', () => {
+    assert.ok(compareHebrew('אֲבָל', 'אהבה') < 0);
+    assert.ok(compareHebrew('ת״א', 'תב') < 0);
+    assert.equal(compareHebrew('גּ׳', 'ג'), 0);
+  });
+
+  it('puts a shorter word before a longer one that starts with it', () => {
+    assert.ok(compareHebrew('על', 'עלה') < 0);
+  });
+
+  it('treats a final letter as its ordinary letter', () => {
+    assert.ok(compareHebrew('עם', 'על') > 0, 'mem comes after lamed');
+    assert.ok(compareHebrew('דךא', 'דכב') < 0, 'final kaf sorts as kaf, then the next letter decides');
   });
 });

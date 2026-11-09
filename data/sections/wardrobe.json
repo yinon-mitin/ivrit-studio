@@ -1,0 +1,39 @@
+{
+  "id": "wardrobe",
+  "title": {"en": "Wardrobe", "ru": "Гардероб"},
+  "icon": "בֶּגֶד",
+  "view": "list",
+  "nikudToggle": true,
+  "groups": [
+    {"id": "clothes", "title": {"en": "Clothes", "ru": "Одежда"}},
+    {"id": "shoes", "title": {"en": "Shoes", "ru": "Обувь"}},
+    {"id": "accessories", "title": {"en": "Accessories", "ru": "Аксессуары"}},
+    {"id": "storage", "title": {"en": "Where clothes live", "ru": "Где лежит одежда"}}
+  ],
+  "items": [
+    {"id": "wardrobe.begadim", "he": "בְּגָדִים", "translit": "Begadim", "en": "clothes", "ru": "одежда", "group": "clothes", "note": {"en": "One piece of clothing is beged: beged yam, a swimsuit.", "ru": "Одна вещь — beged: beged yam, купальный костюм."}, "verified": false},
+    {"id": "wardrobe.khultza", "he": "חֻלְצָה", "translit": "Khultza", "en": "shirt, blouse", "ru": "рубашка, блузка", "group": "clothes", "emoji": "👕", "related": [{"he": "חֻלְצוֹת", "translit": "Khultzot", "en": "shirt (pl.)", "ru": "рубашка (мн.)"}], "verified": false},
+    {"id": "wardrobe.mikhnasayim", "he": "מִכְנָסַיִם", "translit": "Mikhnasayim", "en": "trousers, pants", "ru": "брюки", "group": "clothes", "emoji": "👖", "note": {"en": "Always plural, like glasses and scissors: mikhnasayim yafim, “nice trousers”.", "ru": "Всегда во множественном числе (как «очки», «ножницы»): mikhnasayim yafim — «красивые брюки»."}, "verified": false},
+    {"id": "wardrobe.khatzait", "he": "חֲצָאִית", "translit": "Khatza'it", "en": "skirt", "ru": "юбка", "group": "clothes", "related": [{"he": "חֲצָאִיּוֹת", "translit": "Khatza'iyot", "en": "skirt (pl.)", "ru": "юбка (мн.)"}], "verified": false},
+    {"id": "wardrobe.simla", "he": "שִׂמְלָה", "translit": "Simla", "en": "dress", "ru": "платье", "group": "clothes", "emoji": "👗", "related": [{"he": "שְׂמָלוֹת", "translit": "Smalot", "en": "dress (pl.)", "ru": "платье (мн.)"}], "verified": false},
+    {"id": "wardrobe.meil", "he": "מְעִיל", "translit": "Me'il", "en": "coat, jacket", "ru": "пальто, куртка", "group": "clothes", "emoji": "🧥", "related": [{"he": "מְעִילִים", "translit": "Me'ilim", "en": "coat (pl.)", "ru": "пальто (мн.)"}], "verified": false},
+    {"id": "wardrobe.sveder", "he": "סְוֶדֶר", "translit": "Sveder", "en": "sweater", "ru": "свитер", "group": "clothes", "related": [{"he": "סְוֶדֶרִים", "translit": "Svederim", "en": "sweater (pl.)", "ru": "свитер (мн.)"}], "verified": false},
+    {"id": "wardrobe.khalifa", "he": "חֲלִיפָה", "translit": "Khalifa", "en": "suit", "ru": "костюм", "group": "clothes", "related": [{"he": "חֲלִיפוֹת", "translit": "Khalifot", "en": "suit (pl.)", "ru": "костюм (мн.)"}], "verified": false},
+    {"id": "wardrobe.pijama", "he": "פִּיג׳מָה", "translit": "Pijama", "en": "pyjamas", "ru": "пижама", "group": "clothes", "verified": false},
+    {"id": "wardrobe.garbayim", "he": "גַּרְבַּיִם", "translit": "Garbayim", "en": "socks", "ru": "носки", "group": "clothes", "emoji": "🧦", "note": {"en": "Always plural: garbayim.", "ru": "Всегда во множественном числе: garbayim."}, "verified": false},
+    {"id": "wardrobe.beged-yam", "he": "בֶּגֶד יָם", "translit": "Beged yam", "en": "swimsuit", "ru": "купальник, плавки", "group": "clothes", "emoji": "🩱", "verified": false},
+    {"id": "wardrobe.naal", "he": "נַעַל", "translit": "Na'al", "en": "shoe", "ru": "туфля, ботинок", "group": "shoes", "related": [{"he": "נַעֲלַיִם", "translit": "Na'alayim", "en": "shoe (pl.)", "ru": "туфля, ботинок (мн.)"}], "note": {"en": "Shoes come in pairs, so the plural na'alayim is the everyday word: “my shoes”.", "ru": "Обувь парная, поэтому в речи чаще na'alayim: «моя обувь»."}, "verified": false},
+    {"id": "wardrobe.sandalim", "he": "סַנְדָּלִים", "translit": "Sandalim", "en": "sandals", "ru": "сандалии", "group": "shoes", "emoji": "🩴", "verified": false},
+    {"id": "wardrobe.magafayim", "he": "מַגָּפַיִם", "translit": "Magafayim", "en": "boots", "ru": "сапоги", "group": "shoes", "emoji": "🥾", "verified": false},
+    {"id": "wardrobe.kafkapim", "he": "כַּפְכַּפִּים", "translit": "Kafkapim", "en": "flip-flops", "ru": "шлёпанцы", "group": "shoes", "verified": false},
+    {"id": "wardrobe.kova", "he": "כּוֹבַע", "translit": "Kova", "en": "hat, cap", "ru": "шапка, шляпа, кепка", "group": "accessories", "emoji": "🧢", "related": [{"he": "כּוֹבָעִים", "translit": "Kova'im", "en": "hat (pl.)", "ru": "шапка (мн.)"}], "verified": false},
+    {"id": "wardrobe.tzaif", "he": "צָעִיף", "translit": "Tza'if", "en": "scarf", "ru": "шарф", "group": "accessories", "emoji": "🧣", "related": [{"he": "צְעִיפִים", "translit": "Tze'ifim", "en": "scarf (pl.)", "ru": "шарф (мн.)"}], "verified": false},
+    {"id": "wardrobe.kfafot", "he": "כְּפָפוֹת", "translit": "Kfafot", "en": "gloves", "ru": "перчатки", "group": "accessories", "emoji": "🧤", "verified": false},
+    {"id": "wardrobe.khagora", "he": "חֲגוֹרָה", "translit": "Khagora", "en": "belt", "ru": "ремень, пояс", "group": "accessories", "related": [{"he": "חֲגוֹרוֹת", "translit": "Khagorot", "en": "belt (pl.)", "ru": "ремень (мн.)"}], "verified": false},
+    {"id": "wardrobe.aniva", "he": "עֲנִיבָה", "translit": "Aniva", "en": "tie", "ru": "галстук", "group": "accessories", "emoji": "👔", "related": [{"he": "עֲנִיבוֹת", "translit": "Anivot", "en": "tie (pl.)", "ru": "галстук (мн.)"}], "verified": false},
+    {"id": "wardrobe.agilim", "he": "עֲגִילִים", "translit": "Agilim", "en": "earrings", "ru": "серьги", "group": "accessories", "verified": false},
+    {"id": "wardrobe.aron-bgadim", "he": "אֲרוֹן בְּגָדִים", "translit": "Aron bgadim", "en": "wardrobe", "ru": "шкаф для одежды, гардероб", "group": "storage", "note": {"en": "Literally “a cupboard of clothes”; plain aron is any cupboard.", "ru": "Буквально «шкаф одежды»; просто aron — любой шкаф."}, "verified": false},
+    {"id": "wardrobe.kolav", "he": "קוֹלָב", "translit": "Kolav", "en": "coat hanger, coat rack", "ru": "вешалка", "group": "storage", "related": [{"he": "קוֹלָבִים", "translit": "Kolavim", "en": "hanger (pl.)", "ru": "вешалка (мн.)"}], "verified": false},
+    {"id": "wardrobe.megera", "he": "מְגֵרָה", "translit": "Megera", "en": "drawer", "ru": "ящик (в шкафу, комоде)", "group": "storage", "related": [{"he": "מְגֵרוֹת", "translit": "Megerot", "en": "drawer (pl.)", "ru": "ящик (мн.)"}], "verified": false}
+  ]
+}

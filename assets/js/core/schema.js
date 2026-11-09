@@ -1,10 +1,12 @@
 // Data contract validator (SPEC.md, Data Contract). Pure: takes parsed JSON, returns messages.
-import { isHebrew } from './hebrew.js';
+import { isHebrew, compareHebrew } from './hebrew.js';
 
 export const VIEWS = ['letter-grid', 'letter-rows', 'list', 'phrases', 'table'];
 
 const REQUIRED = ['id', 'he', 'translit', 'en', 'ru'];
 const SLUG = /^[a-z0-9]+(?:-[a-z0-9]+)*$/;
+// The part whose sections follow the order of teaching (alphabet, then nikud, ...), not the alphabet.
+const TEACHING_ORDER_PART = 'reading';
 const SWATCH = /^#(?:[0-9a-f]{3}|[0-9a-f]{6})$/i;
 
 /** @typedef {{ errors: string[], warnings: string[] }} Report */
@@ -133,13 +135,31 @@ function validateParts(parts, files) {
 }
 
 /**
+ * Sections of every part but the teaching-order one go in the Hebrew alphabet of their `icon`
+ * (a section without an icon is skipped). Names the first section that is out of place.
+ * @param {any[]} parts
+ * @param {Record<string, any>} sections
+ * @returns {string[]}
+ */
+function validateSectionOrder(parts, sections) {
+  const errors = [];
+  for (const part of parts) {
+    if (part?.id === TEACHING_ORDER_PART || !Array.isArray(part?.sections)) continue;
+    const iconed = part.sections.filter((name) => isText(sections[name]?.icon));
+    const out = iconed.findIndex((name, i) => i > 0 && compareHebrew(sections[iconed[i - 1]].icon, sections[name].icon) > 0);
+    if (out > 0) errors.push(`part ${part.id}: section "${iconed[out]}" must come before "${iconed[out - 1]}" (Hebrew alphabet of the icons)`);
+  }
+  return errors;
+}
+
+/**
  * Validates all data: index.json's parts against the section files, and each section.
  * @param {{ index: any, sections: Record<string, any> }} data sections are keyed by file name without `.json`.
  * @returns {Report}
  */
 export function validateAll({ index, sections }) {
   if (!Array.isArray(index?.parts)) return { errors: ['index.json: needs a "parts" array'], warnings: [] };
-  const errors = validateParts(index.parts, Object.keys(sections));
+  const errors = [...validateParts(index.parts, Object.keys(sections)), ...validateSectionOrder(index.parts, sections)];
   const warnings = [];
   const add = (report) => { errors.push(...report.errors); warnings.push(...report.warnings); };
 

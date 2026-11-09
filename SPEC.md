@@ -88,7 +88,7 @@ assets/
   fonts/                   → heebo.woff2, gveret-levin.woff2, OFL-*.txt
 data/
   index.json               → части и порядок разделов в них
-  sections/<id>.json       → alphabet, nikud, furtive-patah, geresh · greetings, acquaintance, market, courier, neighbours, cafe, airport · vocab, connectors, family, numbers, time, colors, sizes, directions, abbreviations, faiths, countries · things, animals, home, kitchen, produce · pronouns, gender-number, adjectives, verbs, possession, construct, places, prepositions, infinitives
+  sections/<id>.json       → alphabet, nikud, furtive-patah, geresh · greetings, acquaintance, market, courier, neighbours, cafe, airport · vocab, connectors, love, family, numbers, time, colors, sizes, directions, abbreviations, faiths, countries · things, animals, home, kitchen, produce, tree, wardrobe · pronouns, gender-number, adjectives, verbs, possession, construct, places, prepositions, infinitives
 scripts/validate.mjs, scripts/subset-fonts.sh, scripts/make-icons.mjs, scripts/floor-guard.mjs, scripts/diff-coverage.mjs
 tests/unit/*.test.mjs      → node:test для core/ + data.test.mjs (валидатор по data/)
 tests/e2e/*.spec.mjs       → Playwright (переполнение по ширине, axe, вес, внешние запросы, сценарии)
@@ -151,7 +151,7 @@ SPEC.md  CONSTRAINTS.md  CLAUDE.md  README.md  LICENSE  package.json  playwright
   ]
 }
 ```
-Новый раздел = файл `data/sections/<id>.json` + его id в `sections` одной части.
+Новый раздел = файл `data/sections/<id>.json` + его id в `sections` одной части. **Порядок разделов:** в каждой части, кроме `reading` (там учебный порядок: алфавит → огласовки → …), разделы идут по ивритскому алфавиту их `icon` (без огласовок, гереша и гершаима; конечные буквы как обычные; `compareHebrew` в `core/hebrew.js`).
 
 ### Validator (`scripts/validate.mjs`, через `schema.js`) — падает с ненулевым кодом, если:
 - `id` записи не уникален или не соответствует `<section>.<slug>`;
@@ -160,6 +160,7 @@ SPEC.md  CONSTRAINTS.md  CLAUDE.md  README.md  LICENSE  package.json  playwright
 - `he` не содержит ни одной еврейской буквы;
 - `view` раздела или группы неизвестен;
 - у раздела есть группы, а у записи нет `group`, или `group` ссылается на несуществующую группу;
+- в части, кроме `reading`, разделы с `icon` идут не по ивритскому алфавиту иконок (сообщение называет первый раздел не на месте);
 - id части не уникален, у части нет `title.en`/`title.ru`, раздел из `index.json` не имеет файла, файл раздела не входит ровно в одну часть.
 Предупреждение (не ошибка): количество записей с `verified: false`.
 

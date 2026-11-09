@@ -33,3 +33,20 @@ export function isHebrew(text) {
 export function displayHe(entry, nikudOn) {
   return nikudOn ? entry.he : entry.plain ?? stripNikud(entry.he);
 }
+
+const FINAL_FORMS = { ך: 'כ', ם: 'מ', ן: 'נ', ף: 'פ', ץ: 'צ' };
+
+/** The letters of a word only: no nikud, geresh or gershayim, final forms as ordinary letters. */
+const letters = (text) => [...stripNikud(text)].filter((ch) => HEBREW_LETTER.test(ch)).map((ch) => FINAL_FORMS[ch] ?? ch).join('');
+
+/**
+ * Compares two Hebrew words by the alphabet (aleph first, tav last), ignoring nikud, geresh,
+ * gershayim and the difference between final and ordinary letters. For `Array.prototype.sort`.
+ * @param {string} a
+ * @param {string} b
+ * @returns {number}
+ */
+export function compareHebrew(a, b) {
+  const [x, y] = [letters(a), letters(b)];
+  return x < y ? -1 : x > y ? 1 : 0;
+}

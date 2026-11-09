@@ -5,11 +5,18 @@ Format: [Keep a Changelog](https://keepachangelog.com/en/1.1.0/).
 ## [Unreleased]
 
 ### Added
+- New sections Gifts (`gift`) and Holidays & celebrations (`celebrations`) in "Vocabulary"; verbs `noten` (gives) and `mekabel` (receives) with their infinitives `latet` and `lekabel` (new in Infinitives).
+- Optional section field `shortTitle` (en, ru) for the narrow flowing-titles column; the validator checks it.
 - New sections: Trees (`tree`) and Wardrobe (`wardrobe`) in "Around us", Love (`love`) in "Vocabulary". All entries start unverified.
 - Validator rule: in every part except Reading, sections go in the Hebrew alphabet of their icons; `compareHebrew` in `core/hebrew.js`.
 
 ### Changed
+- Flowing section titles are never cut off: the large current title shrinks to fit its box (`fitFactor`), long small ones use `shortTitle` (Place & direction, Smikhut, Final -akh) and show the full title on hover.
 - Sections within each part (except Reading, which keeps its teaching order) are sorted by the Hebrew alphabet of their icons.
 
 ### Checked
 - Every verb in Verbs (including `ba`, with the infinitive `lavo`) shows an infinitive that the Infinitives section has; `tests/unit/verbs-infinitives.test.mjs` guards it.
+
+### Fixed
+- A flowing section title that wraps onto two lines is no longer drawn three times larger (and over the page text): it keeps the same scale and grows taller instead (`scale` metric of `tocLayout`).
+

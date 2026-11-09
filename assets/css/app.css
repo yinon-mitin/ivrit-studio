@@ -774,6 +774,8 @@ a { color: var(--accent); }
 .flow-toc-item[data-state='current'] {
   max-width: 6.5rem;
   color: var(--ink);
+  /* --fit (ui/flow-toc.js) shrinks a long word so that it fits the box. */
+  font-size: calc(15px * var(--fit, 1));
   font-weight: 600;
   white-space: normal;
   line-height: 1.1;

@@ -23,6 +23,12 @@ describe('validateSection', () => {
     assert.deepEqual(validateSection(section()).errors, []);
   });
 
+  it('accepts an optional shortTitle with en and ru, and rejects a half-filled one', () => {
+    assert.deepEqual(validateSection(section({ shortTitle: { en: 'Lands', ru: 'Страны' } })).errors, []);
+    assert.ok(hasError(validateSection(section({ shortTitle: { en: 'Lands' } })), /section countries: shortTitle needs en and ru/));
+    assert.ok(hasError(validateSection(section({ shortTitle: 'Lands' })), /section countries: shortTitle needs en and ru/));
+  });
+
   it('warns with the count of unverified entries', () => {
     const report = validateSection(section({ items: [entry('a'), entry('b'), entry('c', { verified: true })] }));
     assert.deepEqual(report.errors, []);

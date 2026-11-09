@@ -15,7 +15,7 @@ describe('data/', () => {
   const index = JSON.parse(readFileSync(`${DATA_DIR}/index.json`, 'utf8'));
   const partOf = (id) => index.parts.find((part) => part.sections.includes(id))?.id;
 
-  for (const [id, part, icon] of [['tree', 'around', 'עֵץ'], ['wardrobe', 'around', 'בֶּגֶד'], ['love', 'words', 'אַהֲבָה']]) {
+  for (const [id, part, icon] of [['tree', 'around', 'עֵץ'], ['wardrobe', 'around', 'בֶּגֶד'], ['love', 'words', 'אַהֲבָה'], ['gift', 'words', 'מַתָּנָה'], ['celebrations', 'words', 'חַג']]) {
     it(`has the "${id}" topic in the "${part}" part, with a Hebrew icon and some entries`, () => {
       const section = JSON.parse(readFileSync(`${DATA_DIR}/sections/${id}.json`, 'utf8'));
       assert.equal(partOf(id), part);
@@ -23,4 +23,9 @@ describe('data/', () => {
       assert.ok(section.items.length >= 10);
     });
   }
+
+  it('has the verbs "gives" and "receives" for the gift topic', () => {
+    const ids = JSON.parse(readFileSync(`${DATA_DIR}/sections/verbs.json`, 'utf8')).items.map((item) => item.id);
+    assert.ok(ids.includes('verbs.noten') && ids.includes('verbs.mekabel'));
+  });
 });

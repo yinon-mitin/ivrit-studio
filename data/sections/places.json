@@ -1,6 +1,7 @@
 {
   "id": "places",
   "title": {"en": "Where from, where to, on, under", "ru": "Откуда, куда, на, над, под"},
+  "shortTitle": {"en": "Place & direction", "ru": "Место и направление"},
   "icon": "עַל",
   "view": "list",
   "nikudToggle": true,

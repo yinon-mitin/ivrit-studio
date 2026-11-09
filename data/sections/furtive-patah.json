@@ -1,6 +1,7 @@
 {
   "id": "furtive-patah",
   "title": {"en": "Final -akh (furtive patah)", "ru": "Конечное -ах (патах гануву)"},
+  "shortTitle": {"en": "Final -akh", "ru": "Патах гануву"},
   "icon": "חַ",
   "view": "list",
   "nikudToggle": false,

@@ -4,6 +4,7 @@
     "en": "Smikhut: two nouns",
     "ru": "Смихут: два существительных"
   },
+  "shortTitle": {"en": "Smikhut", "ru": "Смихут"},
   "icon": "סְמִיכוּת",
   "view": "list",
   "nikudToggle": true,

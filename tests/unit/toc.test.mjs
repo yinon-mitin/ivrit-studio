@@ -1,6 +1,6 @@
 import { describe, it } from 'node:test';
 import assert from 'node:assert/strict';
-import { tocLayout } from '../../assets/js/core/toc.js';
+import { tocLayout, fitFactor } from '../../assets/js/core/toc.js';
 
 const metrics = { top: 120, bottom: 700, line: 24, large: 48, gap: 8 };
 const states = (layout) => layout.map((item) => item.state);
@@ -17,6 +17,13 @@ describe('tocLayout', () => {
     assert.deepEqual(layout.map((item) => item.y), [120, 144, 168 + 8, 700 - 48, 700 - 24]);
     assert.equal(layout[2].scale, 2);
     for (const i of [0, 1, 3, 4]) assert.equal(layout[i].scale, 1);
+  });
+
+  it('draws the current title at the scale it is given, however tall it is, so a long title does not grow wider', () => {
+    const tall = { ...metrics, large: 96, scale: 2 };
+    const layout = tocLayout(4, 1, tall);
+    assert.equal(layout[1].scale, 2);
+    assert.ok(layout[2].y >= layout[1].y + 96, 'the others still keep clear of its full height');
   });
 
   it('never overlaps, for up to 8 titles at any position', () => {
@@ -39,5 +46,26 @@ describe('tocLayout', () => {
 
   it('is empty without titles', () => {
     assert.deepEqual(tocLayout(0, 0, metrics), []);
+  });
+});
+
+describe('fitFactor', () => {
+  it('leaves a title that already fits at full size', () => {
+    assert.equal(fitFactor(90, 100), 1);
+    assert.equal(fitFactor(100, 100), 1);
+  });
+
+  it('shrinks a title that is too wide in proportion', () => {
+    assert.equal(fitFactor(200, 100), 0.5);
+    assert.ok(Math.abs(fitFactor(125, 100) - 0.8) < 1e-9);
+  });
+
+  it('never shrinks below half, so a very long word still reads', () => {
+    assert.equal(fitFactor(1000, 100), 0.5);
+  });
+
+  it('copes with nothing measured yet (no layout)', () => {
+    assert.equal(fitFactor(0, 100), 1);
+    assert.equal(fitFactor(50, 0), 1);
   });
 });

@@ -4,8 +4,10 @@
 import { test, expect } from '@playwright/test';
 import { open, readParts, expectNoSeriousAxe, animationsSettled } from './helpers.mjs';
 
-const part = readParts().find((p) => p.sections.length >= 3);
+// A part whose titles all show in full here; the ones with a shortTitle are checked on their own below.
+const part = readParts().find((p) => p.sections.length >= 3 && p.sections.every((s) => !s.shortTitle));
 const items = (page) => page.locator('#flow-toc .flow-toc-item');
+const currentTitle = (page) => items(page).evaluateAll((nodes) => nodes.findIndex((n) => n.dataset.state === 'current'));
 const states = (page) => items(page).evaluateAll((nodes) => nodes.map((n) => n.dataset.state));
 
 test.describe('at 1440 px', () => {
@@ -32,7 +34,6 @@ test.describe('at 1440 px', () => {
       window.scrollTo(0, node.getBoundingClientRect().top + window.scrollY - offset);
     }, height * fraction);
   };
-  const currentTitle = (page) => items(page).evaluateAll((nodes) => nodes.findIndex((n) => n.dataset.state === 'current'));
 
   test('a section becomes current when its top reaches the reading line, 70% down the screen, in the bar too', async ({ page }) => {
     await open(page, `#/${part.id}`);
@@ -62,6 +63,8 @@ test.describe('at 1440 px', () => {
 
   test('the content keeps clear of the titles; axe clean in both themes', async ({ page }) => {
     await open(page, `#/${part.id}`);
+    // Measure once the titles have finished flowing: mid-flow a title is drawn at a size it does not keep.
+    await animationsSettled(page);
     const [contentRight, titlesLeft] = await page.evaluate(() => {
       const content = document.getElementById('content');
       const right = content.getBoundingClientRect().right - parseFloat(getComputedStyle(content).paddingRight);
@@ -69,8 +72,6 @@ test.describe('at 1440 px', () => {
       return [right, left];
     });
     expect(contentRight).toBeLessThanOrEqual(titlesLeft);
-    // Measure contrast once the titles have finished flowing.
-    await animationsSettled(page);
     for (const colorScheme of ['light', 'dark']) {
       await page.emulateMedia({ colorScheme });
       await expectNoSeriousAxe(page);
@@ -121,4 +122,46 @@ test.describe('on a phone', () => {
     });
     await expect(page.locator('#page-bar .page-current-section')).toHaveText(part.sections[0].title.en);
   });
+});
+
+test.describe('a long title has a shorter one for this column', () => {
+  test.use({ viewport: { width: 1440, height: 900 } });
+
+  for (const lang of ['en', 'ru']) {
+    test(`shows shortTitle in ${lang} and the full title on hover`, async ({ page }) => {
+      await page.addInitScript((value) => localStorage.setItem('ivrit-studio:settings', JSON.stringify({ lang: value })), lang);
+      const withShort = readParts().find((p) => p.sections.length >= 3 && p.sections.some((s) => s.shortTitle));
+      await open(page, `#/${withShort.id}`);
+      await expect(items(page)).toHaveText(withShort.sections.map((s) => (s.shortTitle ?? s.title)[lang]));
+      expect(await items(page).evaluateAll((nodes) => nodes.map((n) => n.title))).toEqual(withShort.sections.map((s) => s.title[lang]));
+    });
+  }
+});
+
+// A title is never cut short: the current one is drawn large and shrinks to fit its box, the small ones are
+// short enough for theirs (a long section title has a shorter `shortTitle` for this column). Every section of
+// every part, in both languages, with each one current in turn.
+test.describe('no title is cut off, at 1280 px', () => {
+  test.use({ viewport: { width: 1280, height: 720 } });
+
+  for (const lang of ['en', 'ru']) {
+    for (const p of readParts().filter((candidate) => candidate.sections.length >= 2)) {
+      test(`${p.id} in ${lang}`, async ({ page }) => {
+        await page.addInitScript((value) => localStorage.setItem('ivrit-studio:settings', JSON.stringify({ lang: value })), lang);
+        await open(page, `#/${p.id}`);
+        const cut = (node) => node.scrollWidth > node.clientWidth + 1;
+        for (const [index, section] of p.sections.entries()) {
+          await page.locator(`#${section.id}`).evaluate((node) => {
+            window.scrollTo(0, node.getBoundingClientRect().top + window.scrollY - window.innerHeight * 0.5);
+          });
+          // A short section near the end of the page cannot reach the middle: a later one becomes current.
+          await expect.poll(() => currentTitle(page)).toBeGreaterThanOrEqual(index);
+          const truncated = await items(page).evaluateAll((nodes, fn) => nodes
+            .filter(new Function(`return ${fn}`)())
+            .map((node) => node.textContent), cut.toString());
+          expect(truncated, `with "${section.title[lang]}" current`).toEqual([]);
+        }
+      });
+    }
+  }
 });

@@ -1,0 +1,31 @@
+{
+  "id": "celebrations",
+  "title": {"en": "Holidays & celebrations", "ru": "Праздники и торжества"},
+  "icon": "חַג",
+  "view": "list",
+  "nikudToggle": true,
+  "groups": [
+    {"id": "occasions", "title": {"en": "Occasions", "ru": "Поводы"}},
+    {"id": "holidays", "title": {"en": "Jewish holidays", "ru": "Еврейские праздники"}},
+    {"id": "wishes", "title": {"en": "Wishes", "ru": "Пожелания"}}
+  ],
+  "items": [
+    {"id": "celebrations.khag", "he": "חַג", "translit": "Khag", "en": "holiday, festival", "ru": "праздник", "group": "occasions", "related": [{"he": "חַגִּים", "translit": "Khagim", "en": "holiday (pl.)", "ru": "праздник (мн.)"}], "verified": false},
+    {"id": "celebrations.yom-huledet", "he": "יוֹם הוּלֶדֶת", "translit": "Yom huledet", "en": "birthday", "ru": "день рождения", "group": "occasions", "emoji": "🎂", "related": [{"he": "יְמֵי הוּלֶדֶת", "translit": "Yemei huledet", "en": "birthday (pl.)", "ru": "день рождения (мн.)"}], "note": {"en": "Literally “the day of birth”.", "ru": "Буквально «день рождения» (день + рождение)."}, "verified": false},
+    {"id": "celebrations.ugat-yom-huledet", "he": "עוּגַת יוֹם הוּלֶדֶת", "translit": "Ugat yom huledet", "en": "birthday cake", "ru": "праздничный торт", "group": "occasions", "verified": false},
+    {"id": "celebrations.mesiba", "he": "מְסִבָּה", "translit": "Mesiba", "en": "party", "ru": "вечеринка", "group": "occasions", "emoji": "🎉", "related": [{"he": "מְסִבּוֹת", "translit": "Mesibot", "en": "party (pl.)", "ru": "вечеринка (мн.)"}], "verified": false},
+    {"id": "celebrations.simkha", "he": "שִׂמְחָה", "translit": "Simkha", "en": "joy, celebration", "ru": "радость, торжество", "group": "occasions", "related": [{"he": "שְׂמָחוֹת", "translit": "Smakhot", "en": "joy, celebration (pl.)", "ru": "радость, торжество (мн.)"}], "verified": false},
+    {"id": "celebrations.hazmana", "he": "הַזְמָנָה", "translit": "Hazmana", "en": "invitation", "ru": "приглашение", "group": "occasions", "related": [{"he": "הַזְמָנוֹת", "translit": "Hazmanot", "en": "invitation (pl.)", "ru": "приглашение (мн.)"}], "note": {"en": "The same word is “an order”, as at the courier’s.", "ru": "То же слово значит «заказ» — как у курьера."}, "verified": false},
+    {"id": "celebrations.orei-akh", "he": "אוֹרֵחַ", "translit": "Orei'akh", "en": "guest (m.)", "ru": "гость (м.)", "group": "occasions", "related": [{"he": "אוֹרַחַת", "translit": "Orakhat", "en": "guest (f.)", "ru": "гостья (ж.)"}, {"he": "אוֹרְחִים", "translit": "Orkhim", "en": "guests (pl.)", "ru": "гости (мн.)"}], "note": {"en": "A furtive patah again: the word ends in -akh, but the letter before the ח is a long “ei”.", "ru": "Снова патах гануву: слово кончается на -akh, а гласная перед ח — долгая «ei»."}, "verified": false},
+    {"id": "celebrations.rosh-hashana", "he": "רֹאשׁ הַשָּׁנָה", "translit": "Rosh hashana", "en": "Rosh Hashanah, the Jewish New Year", "ru": "Рош ха-Шана, еврейский Новый год", "group": "holidays", "emoji": "🍎", "verified": false},
+    {"id": "celebrations.yom-kipur", "he": "יוֹם כִּפּוּר", "translit": "Yom kipur", "en": "Yom Kippur, the Day of Atonement", "ru": "Йом-Киппур, Судный день", "group": "holidays", "verified": false},
+    {"id": "celebrations.sukot", "he": "סֻכּוֹת", "translit": "Sukot", "en": "Sukkot, the Feast of Tabernacles", "ru": "Суккот", "group": "holidays", "verified": false},
+    {"id": "celebrations.khanuka", "he": "חֲנֻכָּה", "translit": "Khanuka", "en": "Hanukkah", "ru": "Ханука", "group": "holidays", "emoji": "🕎", "verified": false},
+    {"id": "celebrations.purim", "he": "פּוּרִים", "translit": "Purim", "en": "Purim", "ru": "Пурим", "group": "holidays", "emoji": "🎭", "verified": false},
+    {"id": "celebrations.pesakh", "he": "פֶּסַח", "translit": "Pesakh", "en": "Passover", "ru": "Песах", "group": "holidays", "verified": false},
+    {"id": "celebrations.mazal-tov", "he": "מַזָּל טוֹב", "translit": "Mazal tov", "en": "congratulations! good luck!", "ru": "поздравляю! удачи!", "group": "wishes", "note": {"en": "Said at birthdays, weddings, a new job, a new flat — to anyone, man or woman.", "ru": "Говорят на дни рождения, свадьбы, при новой работе, новой квартире — и мужчине, и женщине."}, "verified": false},
+    {"id": "celebrations.yom-huledet-sameakh", "he": "יוֹם הוּלֶדֶת שָׂמֵחַ", "translit": "Yom huledet sameakh", "en": "happy birthday", "ru": "с днём рождения", "group": "wishes", "verified": false},
+    {"id": "celebrations.khag-sameakh", "he": "חַג שָׂמֵחַ", "translit": "Khag sameakh", "en": "happy holiday", "ru": "с праздником", "group": "wishes", "verified": false},
+    {"id": "celebrations.shana-tova", "he": "שָׁנָה טוֹבָה", "translit": "Shana tova", "en": "a good year (Rosh Hashanah greeting)", "ru": "хорошего года (поздравление на Рош ха-Шана)", "group": "wishes", "verified": false}
+  ]
+}

@@ -27,7 +27,7 @@
     {"id": "sizes.namukh", "he": "נָמוּךְ", "translit": "Namukh", "en": "low; short (a person)", "ru": "низкий; невысокий (о человеке)", "group": "dimensions", "forms": {"ms": "נָמוּךְ", "fs": "נְמוּכָה", "mp": "נְמוּכִים", "fp": "נְמוּכוֹת"}, "verified": false},
     {"id": "sizes.kaved", "he": "כָּבֵד", "translit": "Kaved", "en": "heavy", "ru": "тяжёлый", "group": "dimensions", "forms": {"ms": "כָּבֵד", "fs": "כְּבֵדָה", "mp": "כְּבֵדִים", "fp": "כְּבֵדוֹת"}, "verified": false},
     {"id": "sizes.kal", "he": "קַל", "translit": "Kal", "en": "light (not heavy); easy", "ru": "лёгкий", "group": "dimensions", "forms": {"ms": "קַל", "fs": "קַלָּה", "mp": "קַלִּים", "fp": "קַלּוֹת"}, "verified": false},
-    {"id": "sizes.orekh", "he": "אֹרֶךְ", "plain": "אורך", "translit": "Orekh", "en": "length", "ru": "длина", "group": "measure", "emoji": "📏", "verified": false},
+    {"id": "sizes.orekh", "he": "אֹרֶךְ", "plain": "אורך", "translit": "Orekh", "en": "length", "ru": "длина", "group": "measure", "verified": false},
     {"id": "sizes.rokhav", "he": "רֹחַב", "plain": "רוחב", "translit": "Rokhav", "en": "width", "ru": "ширина", "group": "measure", "verified": false},
     {"id": "sizes.gova", "he": "גֹּבַהּ", "plain": "גובה", "translit": "Gova", "en": "height", "ru": "высота, рост", "group": "measure", "verified": false},
     {"id": "sizes.mishkal", "he": "מִשְׁקָל", "translit": "Mishkal", "en": "weight", "ru": "вес", "group": "measure", "verified": false},

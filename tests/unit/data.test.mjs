@@ -1,6 +1,6 @@
 import { describe, it } from 'node:test';
 import assert from 'node:assert/strict';
-import { readFileSync } from 'node:fs';
+import { readFileSync, readdirSync } from 'node:fs';
 import { fileURLToPath } from 'node:url';
 import { validateAll } from '../../assets/js/core/schema.js';
 import { loadData } from '../../scripts/validate.mjs';
@@ -33,6 +33,16 @@ describe('data/', () => {
     const love = JSON.parse(readFileSync(`${DATA_DIR}/sections/love.json`, 'utf8'));
     assert.deepEqual(love.items.filter((item) => item.emoji !== undefined).map((item) => item.id), []);
   });
+
+  // An emoji is a picture of the thing itself: only a section that a picture can stand for in full has them.
+  // Everywhere else they clash with the typographic style (colours use a swatch instead).
+  const WITH_EMOJI = ['animals', 'countries', 'produce'];
+  for (const id of readdirSync(`${DATA_DIR}/sections`).map((file) => file.replace(/\.json$/, '')).filter((name) => !WITH_EMOJI.includes(name) && name !== 'love')) {
+    it(`has no emoji in the "${id}" section`, () => {
+      const section = JSON.parse(readFileSync(`${DATA_DIR}/sections/${id}.json`, 'utf8'));
+      assert.deepEqual(section.items.filter((item) => item.emoji !== undefined).map((item) => item.id), []);
+    });
+  }
 
   it('has "to be": its infinitive and its past and future forms', () => {
     const read = (name) => JSON.parse(readFileSync(`${DATA_DIR}/sections/${name}.json`, 'utf8')).items;

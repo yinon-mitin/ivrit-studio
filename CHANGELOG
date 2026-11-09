@@ -13,6 +13,7 @@ Format: [Keep a Changelog](https://keepachangelog.com/en/1.1.0/).
 - Validator rule: in every part except Reading, sections go in the Hebrew alphabet of their icons; `compareHebrew` in `core/hebrew.js`.
 
 ### Changed
+- Emoji are kept only in sections that a picture can stand for in full (Animals, Countries, Fruit and vegetables; colours use a swatch). Removed from the other 14 sections (116 entries); `data.test.mjs` keeps it that way.
 - The Love section has no emoji.
 - Flowing section titles are never cut off: the large current title shrinks to fit its box (`fitFactor`), long small ones use `shortTitle` (Place & direction, Smikhut, Final -akh) and show the full title on hover.
 - Sections within each part (except Reading, which keeps its teaching order) are sorted by the Hebrew alphabet of their icons.

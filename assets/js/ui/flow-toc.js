@@ -26,8 +26,9 @@ export function mountFlowToc(root) {
   root.append(layer);
   let shown = -1;
   let size = '';
+  let last = null;
 
-  return {
+  const controls = {
     setPart(part, lang) {
       layer.setAttribute('aria-label', t('sections', lang));
       shown = -1;
@@ -45,26 +46,36 @@ export function mountFlowToc(root) {
       if (active) document.documentElement.dataset.flowToc = '';
       else delete document.documentElement.dataset.flowToc;
     },
-    update(current, { top, bottom }) {
+    update(current, area) {
+      last = { current, area };
+      // Nothing to measure while hidden; lay out again when it is shown.
+      if (layer.hidden) { shown = -1; return; }
       // Lay out again only when the section being read or the space changes.
-      const key = `${top}:${bottom}`;
+      const key = `${area.top}:${area.bottom}`;
       if (current === shown && key === size) return;
       shown = current;
       size = key;
       const items = [...layer.children];
       if (items.length === 0) return;
-      // The current title may wrap (a long one, drawn large): measure it to keep the others clear.
       items.forEach((item, i) => { item.dataset.state = i < current ? 'past' : i === current ? 'current' : 'upcoming'; });
-      // A long word in the large title shrinks to fit its box instead of being cut with an ellipsis.
-      items[current].style.setProperty('--fit', '1');
-      items[current].style.setProperty('--fit', String(fitFactor(items[current].scrollWidth, items[current].clientWidth)));
-      const large = Math.max(LARGE, items[current].offsetHeight * (LARGE / LINE));
-      tocLayout(items.length, current, { top, bottom, line: LINE, large, gap: GAP, scale: LARGE / LINE }).forEach((place, i) => {
+      // A title wider than its max-width (a long word makes the box wider) is drawn smaller to fit, by scale:
+      // unlike font-size it cannot be stopped by the reader's minimum font size.
+      const fits = items.map((item) => fitFactor(item.offsetWidth, parseFloat(getComputedStyle(item).maxWidth)));
+      // The current title may wrap (a long one, drawn large): measure it to keep the others clear.
+      const scale = (LARGE / LINE) * fits[current];
+      const large = Math.max(LINE, items[current].offsetHeight) * scale;
+      tocLayout(items.length, current, { top: area.top, bottom: area.bottom, line: LINE, large, gap: GAP, scale }).forEach((place, i) => {
         items[i].style.setProperty('--y', `${place.y}px`);
-        items[i].style.setProperty('--scale', String(place.scale));
+        items[i].style.setProperty('--scale', String(i === current ? place.scale : place.scale * fits[i]));
         if (place.state === 'current') items[i].setAttribute('aria-current', 'location');
         else items[i].removeAttribute('aria-current');
       });
     },
   };
+  // Text widths change when fonts arrive: measure again then.
+  document.fonts?.ready.then(() => {
+    shown = -1;
+    if (last) controls.update(last.current, last.area);
+  });
+  return controls;
 }

@@ -21,6 +21,7 @@ Format: [Keep a Changelog](https://keepachangelog.com/en/1.1.0/).
 - Every verb in Verbs (including `ba`, with the infinitive `lavo`) shows an infinitive that the Infinitives section has; `tests/unit/verbs-infinitives.test.mjs` guards it.
 
 ### Fixed
+- Flowing titles that are too wide for their box are scaled down to fit instead of having their font size reduced (a browser's minimum font size stopped that, so "Местоимения" was still cut off); long ones are also measured again when fonts arrive.
 - The search shortcut works on a Russian layout: the same physical key as "/" (it types "." there) focuses the search field (`isSearchShortcut`).
 - A flowing section title that wraps onto two lines is no longer drawn three times larger (and over the page text): it keeps the same scale and grows taller instead (`scale` metric of `tocLayout`).
 

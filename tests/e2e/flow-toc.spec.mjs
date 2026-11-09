@@ -140,7 +140,9 @@ test.describe('a long title has a shorter one for this column', () => {
 
 // A title is never cut short: the current one is drawn large and shrinks to fit its box, the small ones are
 // short enough for theirs (a long section title has a shorter `shortTitle` for this column). Every section of
-// every part, in both languages, with each one current in turn.
+// every part, in both languages, with each one current in turn. "Cut" means the drawn text is wider than its box
+// (it would be clipped, or spill over the ruler) or reaches into the page text (past the room the content keeps
+// clear for the titles); measured on the screen, so it holds whatever the reader's fonts and scaling are.
 test.describe('no title is cut off, at 1280 px', () => {
   test.use({ viewport: { width: 1280, height: 720 } });
 
@@ -149,13 +151,21 @@ test.describe('no title is cut off, at 1280 px', () => {
       test(`${p.id} in ${lang}`, async ({ page }) => {
         await page.addInitScript((value) => localStorage.setItem('ivrit-studio:settings', JSON.stringify({ lang: value })), lang);
         await open(page, `#/${p.id}`);
-        const cut = (node) => node.scrollWidth > node.clientWidth + 1;
+        const cut = (node) => {
+          const content = document.getElementById('content');
+          const clear = content.getBoundingClientRect().right - parseFloat(getComputedStyle(content).paddingRight);
+          const range = document.createRange();
+          range.selectNodeContents(node);
+          const drawn = range.getBoundingClientRect();
+          return drawn.width > node.getBoundingClientRect().width + 1 || drawn.left < clear - 1;
+        };
         for (const [index, section] of p.sections.entries()) {
           await page.locator(`#${section.id}`).evaluate((node) => {
             window.scrollTo(0, node.getBoundingClientRect().top + window.scrollY - window.innerHeight * 0.5);
           });
           // A short section near the end of the page cannot reach the middle: a later one becomes current.
           await expect.poll(() => currentTitle(page)).toBeGreaterThanOrEqual(index);
+          await animationsSettled(page);
           const truncated = await items(page).evaluateAll((nodes, fn) => nodes
             .filter(new Function(`return ${fn}`)())
             .map((node) => node.textContent), cut.toString());

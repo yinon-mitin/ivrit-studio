@@ -755,14 +755,15 @@ a { color: var(--accent); }
   right: 80px;
   top: 0;
   max-width: 12rem;
-  overflow: hidden;
+  /* The box is at least as wide as its longest word, so nothing spills out of it; ui/flow-toc.js
+     scales a title that is wider than max-width down to fit. */
+  min-width: min-content;
   color: var(--muted);
   font-family: var(--font-serif);
   font-size: 15px;
   line-height: 22px;
   text-align: end;
   text-decoration: none;
-  text-overflow: ellipsis;
   white-space: nowrap;
   pointer-events: auto;
   transform: translateY(var(--y, 0)) scale(var(--scale, 1));
@@ -774,8 +775,6 @@ a { color: var(--accent); }
 .flow-toc-item[data-state='current'] {
   max-width: 6.5rem;
   color: var(--ink);
-  /* --fit (ui/flow-toc.js) shrinks a long word so that it fits the box. */
-  font-size: calc(15px * var(--fit, 1));
   font-weight: 600;
   white-space: normal;
   line-height: 1.1;

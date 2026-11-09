@@ -2,6 +2,7 @@
 // in the header; on a laptop it is always there. `/` focuses it, Escape clears it. The field is built
 // once (re-rendering it would lose focus and the typed text); labels follow the language.
 import { t, localized, countResults } from '../core/i18n.js';
+import { isSearchShortcut } from '../core/shortcut.js';
 import { el } from '../views/dom.js';
 import { renderSection } from './section.js';
 
@@ -76,7 +77,7 @@ export function mountSearch(header, onQuery) {
   });
   document.addEventListener('keydown', (event) => {
     const typing = event.target.closest?.('input, textarea, select, [contenteditable]');
-    if (event.key !== '/' || typing || event.metaKey || event.ctrlKey || event.altKey) return;
+    if (!isSearchShortcut(event) || typing) return;
     event.preventDefault();
     open(true);
     input.focus();

@@ -84,11 +84,12 @@ assets/
       settings.js          → значения по умолчанию и разбор сохранённых настроек
       search.js            → нормализация и поиск
       speech.js            → выбор ивритского голоса, текст для озвучки
+      shortcut.js          → isSearchShortcut: клавиша «/» и та же физическая клавиша на другой раскладке
   icons/                   → PNG-иконки приложения (буква א), рисует scripts/make-icons.mjs
   fonts/                   → heebo.woff2, gveret-levin.woff2, OFL-*.txt
 data/
   index.json               → части и порядок разделов в них
-  sections/<id>.json       → alphabet, nikud, furtive-patah, geresh · greetings, acquaintance, market, courier, neighbours, cafe, airport · vocab, connectors, love, gift, celebrations, family, numbers, time, colors, sizes, directions, abbreviations, faiths, countries · things, animals, home, kitchen, produce, tree, wardrobe · pronouns, gender-number, adjectives, verbs, possession, construct, places, prepositions, infinitives
+  sections/<id>.json       → alphabet, nikud, furtive-patah, geresh · greetings, acquaintance, market, courier, neighbours, cafe, airport · vocab, connectors, love, gift, celebrations, family, numbers, time, colors, sizes, directions, abbreviations, faiths, countries · things, animals, home, kitchen, produce, tree, wardrobe, cinema · pronouns, gender-number, adjectives, verbs, possession, construct, places, prepositions, infinitives
 scripts/validate.mjs, scripts/subset-fonts.sh, scripts/make-icons.mjs, scripts/floor-guard.mjs, scripts/diff-coverage.mjs
 tests/unit/*.test.mjs      → node:test для core/ + data.test.mjs (валидатор по data/)
 tests/e2e/*.spec.mjs       → Playwright (переполнение по ширине, axe, вес, внешние запросы, сценарии)
@@ -176,7 +177,7 @@ SPEC.md  CONSTRAINTS.md  CLAUDE.md  README.md  LICENSE  package.json  playwright
 
 **Роутинг (hash).** `#/` — оглавление (части и их разделы); `#/<part>` — страница части; `#/<part>/<section>` — та же страница, прокрученная к разделу. Старые адреса `#/<section>` и `#/<section>/<group>` ведут на часть раздела, к разделу или группе. Всё неизвестное — оглавление.
 
-**Поиск (`search.js`).** Запрос и поля нормализуются: нижний регистр, `stripNikud`, без гереша/апострофов. Совпадение — подстрока в `he`, `plain`, `related[].he`, `translit`, `en` или `ru`. Пустой запрос — обычная страница. Результаты сгруппированы по разделам, каждый ведёт к своему месту; количество объявляется через `aria-live`. `/` ставит фокус в поиск, `Esc` очищает.
+**Поиск (`search.js`).** Запрос и поля нормализуются: нижний регистр, `stripNikud`, без гереша/апострофов. Совпадение — подстрока в `he`, `plain`, `related[].he`, `translit`, `en` или `ru`. Пустой запрос — обычная страница. Результаты сгруппированы по разделам, каждый ведёт к своему месту; количество объявляется через `aria-live`. `/` ставит фокус в поиск (и та же физическая клавиша на русской раскладке, где она печатает «.»: `isSearchShortcut` в `core/shortcut.js`), `Esc` очищает.
 
 **Вид `phrases` (фразы).** Одна карточка на фразу, всегда одной формы: сверху перевод (слева), под ним строки форм — у каждой иврит у правого края и транслитерация прямо под ним, тоже у правого края. Пара «м./ж.» — одна карточка: перевод один раз, затем строка с меткой «м.» и строка с меткой «ж.» (`variants`; метка — `abbr` с полным названием в `title`). Запись без `variants` — одна строка без метки; `related`, `forms` и `note` идут под строками. 1 колонка на телефоне, 2 от 40rem; в печати 2 колонки, иврит 15 pt. Скрытие: перевод — одна кнопка «показать перевод», транслитерации и примечание размыты, пока она не нажата. Поиск находит карточку по ивриту и транслитерации любого варианта.
 

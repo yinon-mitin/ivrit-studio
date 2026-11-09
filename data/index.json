@@ -3,7 +3,7 @@
     { "id": "reading", "title": { "en": "Reading", "ru": "Чтение" }, "sections": ["alphabet", "nikud", "furtive-patah", "geresh"] },
     { "id": "phrases", "title": { "en": "Phrases", "ru": "Фразы" }, "sections": ["courier", "acquaintance", "airport", "cafe", "market", "neighbours", "greetings"] },
     { "id": "words", "title": { "en": "Vocabulary", "ru": "Лексика" }, "sections": ["connectors", "love", "numbers", "countries", "sizes", "celebrations", "time", "directions", "vocab", "family", "gift", "faiths", "colors", "abbreviations"] },
-    { "id": "around", "title": { "en": "Around us", "ru": "Вокруг нас" }, "sections": ["wardrobe", "home", "animals", "things", "kitchen", "tree", "produce"] },
+    { "id": "around", "title": { "en": "Around us", "ru": "Вокруг нас" }, "sections": ["wardrobe", "home", "animals", "things", "kitchen", "tree", "produce", "cinema"] },
     { "id": "grammar", "title": { "en": "Grammar", "ru": "Грамматика" }, "sections": ["pronouns", "gender-number", "adjectives", "infinitives", "construct", "places", "prepositions", "verbs", "possession"] }
   ]
 }

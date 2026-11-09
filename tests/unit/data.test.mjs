@@ -15,7 +15,7 @@ describe('data/', () => {
   const index = JSON.parse(readFileSync(`${DATA_DIR}/index.json`, 'utf8'));
   const partOf = (id) => index.parts.find((part) => part.sections.includes(id))?.id;
 
-  for (const [id, part, icon] of [['tree', 'around', 'עֵץ'], ['wardrobe', 'around', 'בֶּגֶד'], ['love', 'words', 'אַהֲבָה'], ['gift', 'words', 'מַתָּנָה'], ['celebrations', 'words', 'חַג']]) {
+  for (const [id, part, icon] of [['tree', 'around', 'עֵץ'], ['wardrobe', 'around', 'בֶּגֶד'], ['love', 'words', 'אַהֲבָה'], ['gift', 'words', 'מַתָּנָה'], ['celebrations', 'words', 'חַג'], ['cinema', 'around', 'קוֹלְנוֹעַ']]) {
     it(`has the "${id}" topic in the "${part}" part, with a Hebrew icon and some entries`, () => {
       const section = JSON.parse(readFileSync(`${DATA_DIR}/sections/${id}.json`, 'utf8'));
       assert.equal(partOf(id), part);
@@ -27,5 +27,18 @@ describe('data/', () => {
   it('has the verbs "gives" and "receives" for the gift topic', () => {
     const ids = JSON.parse(readFileSync(`${DATA_DIR}/sections/verbs.json`, 'utf8')).items.map((item) => item.id);
     assert.ok(ids.includes('verbs.noten') && ids.includes('verbs.mekabel'));
+  });
+
+  it('has no emoji in the love section', () => {
+    const love = JSON.parse(readFileSync(`${DATA_DIR}/sections/love.json`, 'utf8'));
+    assert.deepEqual(love.items.filter((item) => item.emoji !== undefined).map((item) => item.id), []);
+  });
+
+  it('has "to be": its infinitive and its past and future forms', () => {
+    const read = (name) => JSON.parse(readFileSync(`${DATA_DIR}/sections/${name}.json`, 'utf8')).items;
+    assert.ok(read('infinitives').some((item) => item.id === 'infinitives.lihyot' && item.he === 'לִהְיוֹת'));
+    const verbs = new Map(read('verbs').map((item) => [item.id, item]));
+    assert.deepEqual(Object.values(verbs.get('verbs.haya').forms), ['הָיָה', 'הָיְתָה', 'הָיוּ', 'הָיוּ']);
+    assert.deepEqual(Object.values(verbs.get('verbs.yihye').forms), ['יִהְיֶה', 'תִּהְיֶה', 'יִהְיוּ', 'יִהְיוּ']);
   });
 });

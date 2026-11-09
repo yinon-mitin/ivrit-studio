@@ -56,6 +56,13 @@ test('"/" opens and focuses the search field', async ({ page }) => {
   await expect(page.locator('#search-input')).toHaveValue('');
 });
 
+test('the same key on a Russian layout, where it types a full stop, opens and focuses the search field too', async ({ page }) => {
+  await open(page, '#/');
+  await page.evaluate(() => document.body.dispatchEvent(new KeyboardEvent('keydown', { key: '.', code: 'Slash', bubbles: true, cancelable: true })));
+  await expect(page.locator('#search-input')).toBeFocused();
+  await expect(page.locator('#search-input')).toHaveValue('');
+});
+
 test('results follow the language and pass axe in both themes without horizontal overflow', async ({ page }) => {
   await open(page, '#/');
   await page.locator('[data-setting="lang"] [data-value="ru"]').click();

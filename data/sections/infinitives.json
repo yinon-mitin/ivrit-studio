@@ -26,6 +26,7 @@
     {"id": "infinitives.le-ekhol", "he": "לֶאֱכֹל", "plain": "לאכול", "translit": "Le'ekhol", "en": "to eat", "ru": "есть (кушать)", "group": "irregular", "note": {"en": "The first root letter א, ה, ח or ע changes the vowel after le-: le'ekhol, la'avod.", "ru": "Если первая буква корня א, ה, ח или ע, меняется гласная после le-: le'ekhol, la'avod."}, "verified": false},
     {"id": "infinitives.lalekhet", "he": "לָלֶכֶת", "translit": "Lalekhet", "en": "to go, to walk", "ru": "идти, ходить", "group": "irregular", "note": {"en": "The root h-l-kh loses its first letter: halakh → la-lekhet.", "ru": "Корень h-l-kh теряет первую букву: halakh → la-lekhet."}, "verified": false},
     {"id": "infinitives.lavo", "he": "לָבוֹא", "translit": "Lavo", "en": "to come", "ru": "приходить", "group": "irregular", "verified": false},
+    {"id": "infinitives.lihyot", "he": "לִהְיוֹת", "translit": "Lihyot", "en": "to be", "ru": "быть", "group": "irregular", "note": {"en": "Only past and future: haya, yihye. In the present there is no “to be”.", "ru": "Только прошедшее и будущее: haya, yihye. В настоящем «быть» нет."}, "verified": false},
     {"id": "infinitives.lada-at", "he": "לָדַעַת", "translit": "Lada'at", "en": "to know", "ru": "знать", "group": "irregular", "verified": false},
     {"id": "infinitives.latet", "he": "לָתֵת", "translit": "Latet", "en": "to give", "ru": "давать", "group": "irregular", "verified": false},
     {"id": "infinitives.lishtot", "he": "לִשְׁתּוֹת", "translit": "Lishtot", "en": "to drink", "ru": "пить", "group": "irregular", "verified": false},

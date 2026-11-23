@@ -5,6 +5,9 @@ Format: [Keep a Changelog](https://keepachangelog.com/en/1.1.0/).
 ## [Unreleased]
 
 ### Added
+- Rule "Lalekhet or letayel?" in Place & direction (new group `go-stroll`): lalekhet takes le- (to) or me- (from), letayel only be- (in); with examples.
+- Verbs `metayel` (strolls) and `mekhapes` (looks for, no preposition) with infinitives `letayel` and `lekhapes`.
+- "Which? What kind of?" in Pronouns (new group `which`): `eze`, `eizo`, `eilu` and two examples.
 - New section Cinema (`cinema`) in "Around us".
 - "To be": infinitive `lihyot` in Infinitives and the past (`haya`, hayta, hayu) and future (`yihye`, tihye, yihyu) forms in a new Verbs group.
 - New sections Gifts (`gift`) and Holidays & celebrations (`celebrations`) in "Vocabulary"; verbs `noten` (gives) and `mekabel` (receives) with their infinitives `latet` and `lekabel` (new in Infinitives).
@@ -22,6 +25,7 @@ Format: [Keep a Changelog](https://keepachangelog.com/en/1.1.0/).
 - Every verb in Verbs (including `ba`, with the infinitive `lavo`) shows an infinitive that the Infinitives section has; `tests/unit/verbs-infinitives.test.mjs` guards it.
 
 ### Fixed
+- The e2e test "a first visit gets the offer only after 30 s" no longer fails on a slow machine: Playwright's installed clock runs with real time, so the test now measures what has passed since the first visit before fast-forwarding to 29 s (the app was right).
 - Flowing titles that are too wide for their box are scaled down to fit instead of having their font size reduced (a browser's minimum font size stopped that, so "Местоимения" was still cut off); long ones are also measured again when fonts arrive.
 - The search shortcut works on a Russian layout: the same physical key as "/" (it types "." there) focuses the search field (`isSearchShortcut`).
 - A flowing section title that wraps onto two lines is no longer drawn three times larger (and over the page text): it keeps the same scale and grows taller instead (`scale` metric of `tocLayout`).

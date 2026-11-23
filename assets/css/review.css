@@ -1,0 +1,169 @@
+/* Loaded by ui/review.js, only on #/review, so the first load stays under its weight limit (CONSTRAINTS). */
+/* Review (the teacher's check of the dictionary, #/review): a list of sections with progress, then one card
+   per entry — the Hebrew with nikud and without it, large, and the two verdict buttons within reach. */
+.review-head { margin-bottom: 16px; }
+
+.review-title {
+  margin: 0 0 6px;
+  font-family: var(--font-serif);
+  font-size: 1.9rem;
+  font-weight: 600;
+  line-height: 1.2;
+}
+
+.review-intro,
+.review-totals,
+.review-keys,
+.review-note { color: var(--muted); }
+
+.review-intro,
+.review-totals { margin: 0 0 8px; max-width: 46rem; }
+
+.review-back {
+  display: inline-block;
+  margin-bottom: 6px;
+  color: var(--accent);
+}
+
+.review-sections {
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.review-section {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) auto;
+  gap: 2px 12px;
+  padding: 10px 4px;
+  border-bottom: 1px solid var(--rule);
+  color: var(--ink);
+  text-decoration: none;
+}
+
+.review-section:hover { background: var(--sheet); }
+.review-section-title { font-weight: 600; }
+.review-section-size,
+.review-section-counts { color: var(--muted); font-size: 0.875rem; }
+.review-section-size { text-align: end; }
+.review-section-counts { grid-column: 1; }
+
+/* Progress: green for correct, amber for to fix, over a hairline track. */
+.review-bar {
+  grid-column: 1 / -1;
+  height: 4px;
+  border-radius: 2px;
+  background: linear-gradient(to right, var(--review-ok) 0 var(--ok), var(--review-fix) var(--ok) calc(var(--ok) + var(--fix)), var(--rule) calc(var(--ok) + var(--fix)) 100%);
+}
+
+:root {
+  --review-ok: #2f7a43;
+  --review-fix: #b25e00;
+}
+
+@media (prefers-color-scheme: dark) {
+  :root:not([data-theme='light']) {
+    --review-ok: #6cc183;
+    --review-fix: #e8a350;
+  }
+}
+
+:root[data-theme='dark'] {
+  --review-ok: #6cc183;
+  --review-fix: #e8a350;
+}
+
+.review-card {
+  padding: 14px;
+  border: 1px solid var(--rule);
+  border-inline-start: 6px solid var(--rule-strong);
+  border-radius: var(--radius);
+  background: var(--sheet);
+}
+
+.review-card[data-verdict='ok'] { border-inline-start-color: var(--review-ok); }
+.review-card[data-verdict='fix'] { border-inline-start-color: var(--review-fix); }
+
+.review-where {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  gap: 4px 12px;
+  margin-bottom: 8px;
+}
+
+.review-position { margin: 0; font-weight: 600; }
+
+.review-lines { display: grid; gap: 10px; }
+
+.review-line {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: 4px 16px;
+  padding-bottom: 10px;
+  border-bottom: 1px solid var(--rule);
+}
+
+.review-line:last-child { border-bottom: 0; }
+
+.review-line-label {
+  color: var(--muted);
+  font-size: 0.8125rem;
+}
+
+.review-cell { display: flex; flex-direction: column; min-width: 0; }
+.review-cap { color: var(--muted); font-size: 0.75rem; }
+
+.review-he {
+  display: block;
+  overflow-wrap: anywhere;
+  font-family: var(--font-print);
+  font-size: 2rem;
+  line-height: 1.5;
+  text-align: right;
+}
+
+.review-meaning { margin: 8px 0; }
+.review-translit { font-weight: 600; color: var(--accent); }
+.review-note { margin: 0 0 8px; font-size: 0.875rem; }
+
+.review-verdicts,
+.review-actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  margin-top: 10px;
+}
+
+.review-verdicts .control { flex: 1 1 8rem; min-height: 48px; font-size: 1rem; }
+
+.review-ok[aria-pressed='true'] { background: var(--review-ok); border-color: var(--review-ok); color: #fff; }
+.review-fix[aria-pressed='true'] { background: var(--review-fix); border-color: var(--review-fix); color: #fff; }
+
+.review-actions .control { display: inline-flex; align-items: center; text-decoration: none; }
+.review-actions .control:disabled { opacity: 0.5; cursor: default; }
+
+.review-comment { display: block; margin-top: 10px; }
+.review-comment span { display: block; margin-bottom: 4px; font-size: 0.875rem; color: var(--muted); }
+
+.review-comment textarea {
+  box-sizing: border-box;
+  width: 100%;
+  padding: 8px;
+  border: 1px solid var(--rule-strong);
+  border-radius: var(--radius);
+  background: var(--paper);
+  color: var(--ink);
+  font: inherit;
+  resize: vertical;
+}
+
+.review-keys { margin: 10px 0 0; font-size: 0.8125rem; }
+.review-done { padding: 16px 0; }
+.review-export { margin-top: 4px; }
+
+@media (min-width: 40rem) {
+  .review-line { grid-template-columns: 1fr 1fr; }
+  .review-line-label { grid-column: 1 / -1; }
+  .review-he { font-size: 2.4rem; }
+}

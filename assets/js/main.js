@@ -65,6 +65,12 @@ const screens = {
     document.title = APP_NAME;
     return renderContents(await Promise.all(index.parts.map(loadPart)), { lang, nikud });
   },
+  review: async (route, index, { lang }) => {
+    // Only the teacher opens this screen, so its code is not part of the first load.
+    const { renderReview } = await import('./ui/review.js');
+    document.title = `${t('reviewTitle', lang)} — ${APP_NAME}`;
+    return renderReview(index, route, { lang });
+  },
   part: async (route, index, current) => {
     const { lang } = current;
     const part = await loadPart(index.parts.find((p) => p.id === route.part));

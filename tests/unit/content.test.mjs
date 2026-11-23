@@ -106,4 +106,13 @@ describe('resolveRoute', () => {
   it('decodes URI-encoded segments', () => {
     assert.deepEqual(resolveRoute('#/words/countries/%61sia', index), { name: 'part', part: 'words', section: 'countries', group: 'asia' });
   });
+
+  it('opens the review screen for #/review and for one of the sections at #/review/<section>', () => {
+    assert.deepEqual(resolveRoute('#/review', index), { name: 'review', section: null });
+    assert.deepEqual(resolveRoute('#/review/countries', index), { name: 'review', section: 'countries' });
+  });
+
+  it('opens the review list for a section that does not exist', () => {
+    assert.deepEqual(resolveRoute('#/review/nowhere', index), { name: 'review', section: null });
+  });
 });

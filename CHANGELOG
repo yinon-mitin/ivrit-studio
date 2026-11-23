@@ -5,6 +5,7 @@ Format: [Keep a Changelog](https://keepachangelog.com/en/1.1.0/).
 ## [Unreleased]
 
 ### Added
+- Dictionary review for the teacher at `#/review` (not linked from the site): one card per entry with the Hebrew with and without nikud (also forms, related words and variants), "Correct" / "Needs a fix" with a comment, keys 1 / 2 and arrows, progress per section, and "Export marks" to a JSON file. Marks live in this browser; its code and styles (`assets/css/review.css`) load only on that address. `core/review.js`, `ui/review.js`, SPEC "Проверка словаря".
 - Rule "Lalekhet or letayel?" in Place & direction (new group `go-stroll`): lalekhet takes le- (to) or me- (from), letayel only be- (in); with examples.
 - Verbs `metayel` (strolls) and `mekhapes` (looks for, no preposition) with infinitives `letayel` and `lekhapes`.
 - "Which? What kind of?" in Pronouns (new group `which`): `eze`, `eizo`, `eilu` and two examples.

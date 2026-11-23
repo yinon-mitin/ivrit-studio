@@ -8,6 +8,7 @@
   "groups": [
     {"id": "questions", "title": {"en": "Where from, where to", "ru": "Откуда, куда"}},
     {"id": "prefixes", "title": {"en": "Prefixes: from, to, in", "ru": "Приставки: из, в, на"}},
+    {"id": "go-stroll", "title": {"en": "Lalekhet or letayel? Which preposition", "ru": "Лалехет или летаель? Какой предлог"}},
     {"id": "position", "title": {"en": "On, over, under…", "ru": "На, над, под…"}},
     {"id": "sentences", "title": {"en": "Sentences", "ru": "Предложения"}}
   ],
@@ -23,6 +24,12 @@
     {"id": "places.me-ha-bayit", "he": "מֵהַבַּיִת", "translit": "Me-ha-bayit", "en": "from the house", "ru": "из дома", "group": "prefixes", "verified": false},
     {"id": "places.la-bayit", "he": "לַבַּיִת", "translit": "La-bayit", "en": "to the house", "ru": "в дом, к дому", "group": "prefixes", "note": {"en": "le + ha = la: \"to the\".", "ru": "le + ha = la: «в/к» + артикль."}, "verified": false},
     {"id": "places.ba-bayit", "he": "בַּבַּיִת", "translit": "Ba-bayit", "en": "in the house, at home", "ru": "в доме, дома", "group": "prefixes", "note": {"en": "be + ha = ba: \"in the\".", "ru": "be + ha = ba: «в» + артикль."}, "verified": false},
+    {"id": "places.lalekhet-le-me", "he": "לָלֶכֶת לְ־ / מֵ־", "translit": "Lalekhet le- / me-", "en": "to go to / from (a place)", "ru": "идти куда-то (ле-) или откуда-то (ме-)", "group": "go-stroll", "note": {"en": "Lalekhet is about movement: it takes le- (to where) or me- (from where). Ani holekh la-shuk: I am going to the market; ani holekh me-ha-shuk: I am walking away from the market.", "ru": "Лалехет — про движение: после него ле- (куда) или ме- (откуда). Ani holekh la-shuk: я иду на рынок; ani holekh me-ha-shuk: я ухожу с рынка."}, "verified": false},
+    {"id": "places.letayel-be", "he": "לְטַיֵּל בְּ־", "translit": "Letayel be-", "en": "to stroll, to travel around (a place)", "ru": "гулять, путешествовать (где-то, бе-)", "group": "go-stroll", "note": {"en": "Letayel only takes be- (where): you walk around in a place, not to or from it. Ani metayel be-Tel Aviv, never “le-Tel Aviv”. To say where you are heading, use lalekhet.", "ru": "После летаель только бе- (где): гуляешь по месту, а не «куда» и не «откуда». Ani metayel be-Tel Aviv, но не «le-Tel Aviv». Чтобы сказать, куда направляешься, берите лалехет."}, "verified": false},
+    {"id": "places.holekh-la-shuk", "he": "אֲנִי הוֹלֵךְ לַשּׁוּק", "translit": "Ani holekh la-shuk", "en": "I am going to the market. (m.)", "ru": "Я иду на рынок. (м.)", "group": "go-stroll", "verified": false},
+    {"id": "places.holekh-me-ha-shuk", "he": "אֲנִי הוֹלֵךְ מֵהַשּׁוּק", "translit": "Ani holekh me-ha-shuk", "en": "I am walking away from the market. (m.)", "ru": "Я ухожу с рынка. (м.)", "group": "go-stroll", "verified": false},
+    {"id": "places.metayel-be-tel-aviv", "he": "אֲנִי מְטַיֵּל בְּתֵל אָבִיב", "translit": "Ani metayel be-Tel Aviv", "en": "I am strolling around Tel Aviv. (m.)", "ru": "Я гуляю по Тель-Авиву. (м.)", "group": "go-stroll", "verified": false},
+    {"id": "places.metayel-ba-ir", "he": "אֲנִי מְטַיֵּל בָּעִיר", "translit": "Ani metayel ba-ir", "en": "I am strolling around the city. (m.)", "ru": "Я гуляю по городу. (м.)", "group": "go-stroll", "verified": false},
     {"id": "places.al", "he": "עַל", "translit": "Al", "en": "on, onto", "ru": "на", "group": "position", "note": {"en": "Also \"about\" (see Prepositions).", "ru": "Также «о» (см. «Предлоги»)."}, "verified": false},
     {"id": "places.me-al", "he": "מֵעַל", "translit": "Me'al", "en": "above, over", "ru": "над", "group": "position", "verified": false},
     {"id": "places.mi-takhat", "he": "מִתַּחַת", "translit": "Mitakhat", "en": "under, below", "ru": "под", "group": "position", "verified": false},

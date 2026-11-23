@@ -7,7 +7,8 @@
   "groups": [
     {"id": "singular", "title": {"en": "I, you, he, she", "ru": "Я, ты, он, она"}},
     {"id": "plural", "title": {"en": "We, you, they", "ru": "Мы, вы, они"}},
-    {"id": "this", "title": {"en": "This, these", "ru": "Это, эти"}}
+    {"id": "this", "title": {"en": "This, these", "ru": "Это, эти"}},
+    {"id": "which", "title": {"en": "Which? What kind of?", "ru": "Какой? Который?"}}
   ],
   "items": [
     {"id": "pronouns.ani", "he": "אֲנִי", "translit": "Ani", "en": "I (m. / f.)", "ru": "я (м. / ж.)", "group": "singular", "note": {"en": "The same word for a man and a woman: the verb after it shows who is speaking — I eat (m.) / I eat (f.).", "ru": "Одно слово для мужчины и женщины: род виден по глаголу — я ем (м.) / я ем (ж.)."}, "verified": false},
@@ -22,6 +23,11 @@
     {"id": "pronouns.hen", "he": "הֵן", "translit": "Hen", "en": "they (f.)", "ru": "они (ж.)", "group": "plural", "verified": false},
     {"id": "pronouns.ze", "he": "זֶה", "translit": "Ze", "en": "this (m.)", "ru": "это (м.)", "group": "this", "verified": false},
     {"id": "pronouns.zot", "he": "זֹאת", "translit": "Zot", "en": "this (f.)", "ru": "это (ж.)", "group": "this", "verified": false},
-    {"id": "pronouns.ele", "he": "אֵלֶּה", "translit": "Ele", "en": "these", "ru": "эти", "group": "this", "verified": false}
+    {"id": "pronouns.ele", "he": "אֵלֶּה", "translit": "Ele", "en": "these", "ru": "эти", "group": "this", "verified": false},
+    {"id": "pronouns.eze", "he": "אֵיזֶה", "translit": "Eze", "en": "which, what (m.)", "ru": "какой, который (м.)", "group": "which", "note": {"en": "Asks about a choice or kind, before a noun: eze sefer? “which book?”. It matches the noun: eze (m.), eizo (f.). Not the same as ze, “this”.", "ru": "Спрашивает о выборе или виде, перед существительным: eze sefer? «какая книга?». Согласуется с существительным: eze (м.), eizo (ж.). Не путать с ze, «это»."}, "verified": false},
+    {"id": "pronouns.eizo", "he": "אֵיזוֹ", "translit": "Eizo", "en": "which, what (f.)", "ru": "какая, которая (ж.)", "group": "which", "verified": false},
+    {"id": "pronouns.eilu", "he": "אֵילוּ", "translit": "Eilu", "en": "which (pl.)", "ru": "какие, которые (мн.)", "group": "which", "verified": false},
+    {"id": "pronouns.eze-sefer", "he": "אֵיזֶה סֵפֶר?", "translit": "Eze sefer?", "en": "Which book?", "ru": "Какая книга?", "group": "which", "verified": false},
+    {"id": "pronouns.eizo-ir", "he": "אֵיזוֹ עִיר?", "translit": "Eizo ir?", "en": "Which city?", "ru": "Какой город?", "group": "which", "verified": false}
   ]
 }

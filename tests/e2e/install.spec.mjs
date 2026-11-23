@@ -58,7 +58,10 @@ test.describe('on an Android phone', () => {
     await page.clock.install();
     await open(page, '#/');
     await offerInstall(page);
-    await page.clock.fastForward(29_000);
+    // The installed clock keeps running with real time, so a slow machine has already used up part of the
+    // 30 s by now: measure what has passed since the first visit and fast-forward to exactly 29 s, then 31 s.
+    const passed = () => page.evaluate((key) => Date.now() - JSON.parse(window.localStorage.getItem(key)).firstSeen, KEY);
+    await page.clock.fastForward(29_000 - await passed());
     await expect(banner(page)).toBeHidden();
     await page.clock.fastForward(2_000);
     await expect(banner(page)).toBeVisible();

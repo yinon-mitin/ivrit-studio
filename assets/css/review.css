@@ -173,6 +173,12 @@
   resize: vertical;
 }
 
+.review-round { margin-bottom: 12px; }
+.review-round .review-actions { margin-top: 0; }
+.review-round-status { margin: 6px 0 0; color: var(--muted); font-size: 0.875rem; }
+.review-round-status:empty { display: none; }
+.review-from { flex-basis: 100%; color: var(--muted); font-size: 0.875rem; }
+
 .review-keys { margin: 10px 0 0; font-size: 0.8125rem; }
 .review-done { padding: 16px 0; }
 .review-export { margin-top: 4px; }

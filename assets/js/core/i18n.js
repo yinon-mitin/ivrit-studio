@@ -70,6 +70,12 @@ export const STRINGS = {
   reviewCommentHint: { en: 'Write what is wrong: a fix without a comment is hard to find.', ru: 'Напишите, что не так: правку без комментария трудно найти.' },
   reviewClear: { en: 'Remove mark', ru: 'Снять отметку' },
   reviewMarkRest: { en: 'Mark the remaining {n} correct', ru: 'Отметить оставшиеся ({n}) как верные' },
+  reviewImport: { en: 'Load a report', ru: 'Загрузить отчёт' },
+  reviewImported: { en: 'Report loaded: {n} marks added.', ru: 'Отчёт загружен, добавлено отметок: {n}.' },
+  reviewImportError: { en: 'This file is not a review report.', ru: 'Этот файл не отчёт проверки.' },
+  reviewQueue: { en: 'Check what changed and what is new ({n})', ru: 'Проверить изменённое и новое ({n})' },
+  reviewQueueTitle: { en: 'Changed and new', ru: 'Изменённое и новое' },
+  reviewConfirmSeen: { en: 'Mark the {n} entries seen last time without a mark as correct', ru: 'Отметить верными записи, просмотренные в прошлый раз без отметки ({n})' },
   reviewSectionEnd: { en: 'End of the section: {n} not checked yet.', ru: 'Конец раздела: не проверено записей: {n}.' },
   loadError: { en: 'Could not load: {detail}', ru: 'Не удалось загрузить: {detail}' },
 };

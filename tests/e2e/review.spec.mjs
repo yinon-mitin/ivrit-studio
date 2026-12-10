@@ -80,6 +80,7 @@ test('finishing a section says so, offers the next one, and Export downloads the
   expect(data.marks).toHaveLength(small.items.length);
   expect(data.marks.at(-1)).toMatchObject({ id: small.items.at(-1).id, verdict: 'fix', comment: 'check the vowel' });
   expect(data.summary).toMatchObject({ fix: 1, ok: small.items.length - 1 });
+  expect(data.seen).toEqual(small.items.map((item) => item.id));
 });
 
 test('a related word on the card shows its meaning in both languages', async ({ page }) => {
@@ -150,6 +151,45 @@ test('at the end of a section the rest can be marked correct at once, without to
   await expect(rest).toHaveCount(0);
   await expect(page.locator('.review-done')).toContainText('Every entry of this section is checked.');
   await expect(page.locator('.review-done')).toContainText(`${small.items.length - 1} correct · 1 to fix · 0 left`);
+});
+
+test('a later round: an earlier report is loaded, the queue holds what changed and what is new, and what was seen is confirmed at once', async ({ page }) => {
+  const sec = sections.find((s) => s.items.length >= 3 && s.items.every((item) => !item.verified));
+  const seen = sec.items.slice(0, -1).map((item) => item.id);
+  // Never seen and not verified yet: new to the teacher.
+  const unseen = sections.flatMap((s) => s.items).filter((item) => !seen.includes(item.id) && !item.verified).length;
+  const report = { app: 'ivrit-studio', kind: 'review', version: 2, marks: [{ id: sec.items[0].id, verdict: 'fix', comment: 'omit', at: 1 }], seen };
+  await open(page, '#/review');
+  await page.locator('.review-round input[type="file"]').setInputFiles({ name: 'report.json', mimeType: 'application/json', buffer: Buffer.from(JSON.stringify(report)) });
+  await expect(page.locator('.review-round-status')).toHaveText('Report loaded: 1 marks added.');
+  const queue = page.getByRole('link', { name: `Check what changed and what is new (${1 + unseen})` });
+  await expect(queue).toBeVisible();
+  await expect(page.getByRole('button', { name: `Mark the ${seen.length - 1} entries seen last time without a mark as correct` })).toBeVisible();
+  await expectNoHorizontalOverflow(page);
+  await expectNoSeriousAxe(page);
+
+  await page.getByRole('button', { name: /entries seen last time/ }).click();
+  await expect(page.locator(`a[data-section="${sec.id}"]`)).toContainText(`${seen.length - 1} correct · 0 to fix · 1 left · 1 to check again`);
+  await expect(page.getByRole('button', { name: /entries seen last time/ })).toHaveCount(0);
+
+  await queue.click();
+  await expect(card(page)).toHaveAttribute('data-verdict', 'changed');
+  await expect(card(page)).toContainText('omit');
+  await expect(card(page).locator('.review-from')).toHaveText(sec.title.en);
+  await page.keyboard.press('1');
+  await expect(card(page)).toHaveAttribute('data-verdict', 'none');
+  await expect(card(page).locator('.review-from')).toHaveText(sec.title.en);
+  await expect(card(page)).toContainText(sec.items.at(-1).translit);
+  await expectNoSeriousAxe(page);
+  const stored = await page.evaluate((key) => JSON.parse(localStorage.getItem(key)), KEY);
+  expect(stored.seen).toContain(sec.items.at(-1).id);
+});
+
+test('a file that is not a review report is refused and changes nothing', async ({ page }) => {
+  await open(page, '#/review');
+  await page.locator('.review-round input[type="file"]').setInputFiles({ name: 'x.json', mimeType: 'application/json', buffer: Buffer.from('{"app":"other"}') });
+  await expect(page.locator('.review-round-status')).toHaveText('This file is not a review report.');
+  await expect(page.locator(`a[data-section="${first.id}"]`)).toContainText(`${first.items.length} left`);
 });
 
 test('the cards in Russian speak Russian', async ({ page }) => {

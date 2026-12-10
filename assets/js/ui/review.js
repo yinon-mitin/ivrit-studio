@@ -6,7 +6,9 @@ import { loadSection } from '../loader.js';
 import { t, localized, countEntries } from '../core/i18n.js';
 import {
   parseReviewState, markEntry, clearMark, markStatus, entryLines, sectionProgress, nextUnmarked, markRestOk, buildExport, exportFileName,
+  markSeen, entriesToCheck, seenUnmarked, confirmSeen, importReview,
 } from '../core/review.js';
+import { REVIEW_QUEUE } from '../core/content.js';
 import { readItem, writeItem } from '../storage.js';
 import { el, hebrew, downloadFile } from '../views/dom.js';
 
@@ -30,7 +32,7 @@ function loadStyles() {
 
 /**
  * @param {{ parts: Array<{ sections: string[] }> }} index
- * @param {{ section: string | null }} route
+ * @param {{ section: string | null, queue?: true }} route
  * @param {{ lang: 'en' | 'ru' }} options
  * @returns {Promise<HTMLElement>}
  */
@@ -42,10 +44,15 @@ export async function renderReview(index, route, { lang }) {
     writeItem(KEY, JSON.stringify(state));
   };
   const exportMarks = () => downloadFile(exportFileName(Date.now()), `${JSON.stringify(buildExport(state, sections, Date.now()), null, 2)}\n`, 'application/json');
+  const context = { lang, getState: () => state, save, exportMarks };
+  if (route.queue) {
+    // A later round: the entries changed since their mark and the new ones, from every section.
+    const queue = entriesToCheck(sections, state);
+    const view = { id: REVIEW_QUEUE, title: { en: t('reviewQueueTitle', 'en'), ru: t('reviewQueueTitle', 'ru') }, items: queue.map(({ item }) => item) };
+    return renderCards(view, sections, { ...context, sectionOf: new Map(queue.map(({ section, item }) => [item.id, section])) });
+  }
   const section = sections.find((s) => s.id === route.section);
-  return section
-    ? renderCards(section, sections, { lang, getState: () => state, save, exportMarks })
-    : renderList(sections, { lang, getState: () => state, exportMarks });
+  return section ? renderCards(section, sections, context) : renderList(sections, context);
 }
 
 /** @param {string} label @param {() => void} onClick @param {string} [className] */
@@ -62,10 +69,68 @@ function countsText(progress, lang) {
   return progress.changed > 0 ? `${counts} · ${t('reviewChangedCount', lang, { changed: progress.changed })}` : counts;
 }
 
-/** The list of sections: how far each is, and the export. */
-function renderList(sections, { lang, getState, exportMarks }) {
+/**
+ * What a later round starts from: loading an earlier report, the queue of changed and new entries,
+ * and confirming at once what was seen before without a mark.
+ */
+function renderRound(sections, { lang, getState, save, refill }) {
+  const round = el('div', 'review-round');
+  const status = el('p', 'review-round-status');
+  status.setAttribute('role', 'status');
+  const input = /** @type {HTMLInputElement} */ (el('input', ''));
+  input.type = 'file';
+  input.accept = 'application/json,.json';
+  input.hidden = true;
+  input.addEventListener('change', async () => {
+    const file = input.files?.[0];
+    if (!file) return;
+    let message;
+    try {
+      const { state, marks } = importReview(getState(), JSON.parse(await file.text()), sections);
+      save(state);
+      message = t('reviewImported', lang, { n: marks });
+    } catch {
+      message = t('reviewImportError', lang);
+    }
+    refill(message);
+  });
+  const actions = el('div', 'review-actions');
+  actions.append(button(t('reviewImport', lang), () => input.click()), input);
+  const queue = entriesToCheck(sections, getState()).length;
+  if (queue > 0) {
+    const link = el('a', 'control review-queue', t('reviewQueue', lang, { n: queue }));
+    link.href = `#/review/${REVIEW_QUEUE}`;
+    actions.append(link);
+  }
+  const seen = seenUnmarked(sections, getState()).length;
+  if (seen > 0) {
+    actions.append(button(t('reviewConfirmSeen', lang, { n: seen }), () => {
+      save(confirmSeen(sections, getState(), Date.now()));
+      refill(t('reviewMarkedOk', lang));
+    }, 'control review-confirm-seen'));
+  }
+  round.append(actions, status);
+  return { round, status };
+}
+
+/** The list of sections: how far each is, the later round and the export. */
+function renderList(sections, context) {
   const screen = el('section', 'review');
   screen.dataset.screen = 'review';
+  /** Draws the list again (after a report is loaded or entries confirmed), saying what happened. */
+  const refill = (message) => {
+    screen.replaceChildren(...fillList(sections, { ...context, refill }).childNodes);
+    const status = screen.querySelector('.review-round-status');
+    if (status) status.textContent = message;
+    screen.querySelector('.review-round .control')?.focus();
+  };
+  screen.append(...fillList(sections, { ...context, refill }).childNodes);
+  return screen;
+}
+
+/** The content of the list screen, in a throwaway element. */
+function fillList(sections, { lang, getState, save, exportMarks, refill }) {
+  const screen = el('div', '');
   const totals = { total: 0, ok: 0, fix: 0, changed: 0, left: 0 };
   const list = el('ol', 'review-sections');
   for (const section of sections) {
@@ -94,7 +159,7 @@ function renderList(sections, { lang, getState, exportMarks }) {
   summary.dataset.totals = '';
   const head = el('div', 'review-head');
   head.append(el('h2', 'review-title', t('reviewTitle', lang)), el('p', 'review-intro', t('reviewIntro', lang)), summary, button(t('reviewExport', lang), exportMarks, 'control review-export'));
-  screen.append(head, list);
+  screen.append(head, renderRound(sections, { lang, getState, save, refill }).round, list);
   return screen;
 }
 
@@ -120,8 +185,11 @@ function renderLine(line, lang) {
   return row;
 }
 
-/** The cards of one section, one entry at a time. */
-function renderCards(section, sections, { lang, getState, save, exportMarks }) {
+/**
+ * The cards of one section (or of the queue of a later round: then `sectionOf` names each entry's
+ * section), one entry at a time.
+ */
+function renderCards(section, sections, { lang, getState, save, exportMarks, sectionOf }) {
   const items = section.items;
   const screen = el('section', 'review');
   screen.dataset.screen = 'review-section';
@@ -169,7 +237,7 @@ function renderCards(section, sections, { lang, getState, save, exportMarks }) {
 
   function drawDone() {
     const progress = sectionProgress(items, getState());
-    const next = sections[sections.indexOf(section) + 1];
+    const next = sectionOf ? null : sections[sections.indexOf(section) + 1];
     const open = progress.left + progress.changed;
     const message = open > 0 ? t('reviewSectionEnd', lang, { n: open }) : t('reviewDone', lang);
     const done = el('div', 'review-done');
@@ -203,6 +271,7 @@ function renderCards(section, sections, { lang, getState, save, exportMarks }) {
       return;
     }
     const item = items[index];
+    if (!getState().seen.includes(item.id)) save(markSeen(getState(), item.id));
     const current = getState().marks[item.id];
     const state = markStatus(current, item);
     const card = el('article', 'review-card');
@@ -213,6 +282,7 @@ function renderCards(section, sections, { lang, getState, save, exportMarks }) {
     const counts = el('span', 'review-section-counts', countsText(progress, lang));
     const where = el('div', 'review-where');
     where.append(position, counts);
+    if (sectionOf) where.append(el('span', 'review-from', localized(sectionOf.get(item.id).title, lang)));
 
     const lines = el('div', 'review-lines');
     lines.append(...entryLines(item).map((line) => renderLine(line, lang)));

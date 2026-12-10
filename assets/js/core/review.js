@@ -4,11 +4,29 @@ import { stripNikud } from './hebrew.js';
 export const REVIEW_VERDICTS = ['ok', 'fix'];
 
 /** @typedef {{ verdict: 'ok' | 'fix', comment: string, at: number, fp?: string }} Mark fp: the entry as it was marked */
-/** @typedef {{ version: 1, marks: Record<string, Mark> }} ReviewState */
+/** @typedef {{ version: 1, marks: Record<string, Mark>, seen: string[] }} ReviewState seen: entries whose card was shown */
 /** @typedef {'none' | 'ok' | 'fix' | 'changed'} MarkStatus */
 
 /** @returns {ReviewState} */
-export const defaultReviewState = () => ({ version: 1, marks: {} });
+export const defaultReviewState = () => ({ version: 1, marks: {}, seen: [] });
+
+/**
+ * One mark from storage or a file, or null when it is not one; unknown fields are dropped.
+ * @param {any} mark
+ * @returns {Mark | null}
+ */
+function parseMark(mark) {
+  if (typeof mark !== 'object' || mark === null || !REVIEW_VERDICTS.includes(mark.verdict)) return null;
+  return {
+    verdict: mark.verdict,
+    comment: typeof mark.comment === 'string' ? mark.comment : '',
+    at: Number.isFinite(mark.at) && mark.at >= 0 ? mark.at : 0,
+    ...(typeof mark.fp === 'string' ? { fp: mark.fp } : {}),
+  };
+}
+
+/** @param {unknown} seen @returns {string[]} the string ids, once each */
+const parseSeen = (seen) => (Array.isArray(seen) ? [...new Set(seen.filter((id) => typeof id === 'string'))] : []);
 
 /**
  * The review from its stored JSON. Broken values fall back to an empty review, invalid marks are
@@ -27,15 +45,10 @@ export function parseReviewState(stored) {
   const marks = {};
   const raw = typeof value.marks === 'object' && value.marks !== null ? value.marks : {};
   for (const [id, mark] of Object.entries(raw)) {
-    if (typeof mark !== 'object' || mark === null || !REVIEW_VERDICTS.includes(mark.verdict)) continue;
-    marks[id] = {
-      verdict: mark.verdict,
-      comment: typeof mark.comment === 'string' ? mark.comment : '',
-      at: Number.isFinite(mark.at) && mark.at >= 0 ? mark.at : 0,
-      ...(typeof mark.fp === 'string' ? { fp: mark.fp } : {}),
-    };
+    const parsed = parseMark(mark);
+    if (parsed) marks[id] = parsed;
   }
-  return { version: 1, marks };
+  return { version: 1, marks, seen: parseSeen(value.seen) };
 }
 
 /**
@@ -195,7 +208,9 @@ export function buildExport(state, sections, now) {
       marks.push({ id: item.id, section: section.id, he: item.he, verdict, status: markStatus(mark, item), comment, at, ...(fp ? { fp } : {}) });
     }
   }
-  return { app: 'ivrit-studio', kind: 'review', version: 2, exportedAt: new Date(now).toISOString(), summary, marks };
+  const seen = new Set(state.seen ?? []);
+  const seenIds = sections.flatMap((section) => section.items).filter((item) => seen.has(item.id)).map((item) => item.id);
+  return { app: 'ivrit-studio', kind: 'review', version: 2, exportedAt: new Date(now).toISOString(), summary, marks, seen: seenIds };
 }
 
 /**
@@ -206,13 +221,94 @@ export function buildExport(state, sections, now) {
  * @returns {string[]} in data order
  */
 export function verifiableIds(file, sections) {
-  if (file?.app !== 'ivrit-studio' || file?.kind !== 'review' || !Array.isArray(file?.marks)) throw new Error('not an ivrit-studio review file');
-  if (file.version !== 1 && file.version !== 2) throw new Error(`unknown review file version: ${file.version}`);
+  checkReviewFile(file);
   const marks = new Map(file.marks.map((mark) => [mark.id, mark]));
   const unchanged = (mark, item) => (file.version === 2 ? mark.fp === entryFingerprint(item) : mark.he === item.he);
   return sections.flatMap((section) => section.items)
     .filter((item) => marks.get(item.id)?.verdict === 'ok' && unchanged(marks.get(item.id), item))
     .map((item) => item.id);
+}
+
+/** Throws unless the value is a review file this version reads. @param {any} file */
+function checkReviewFile(file) {
+  if (file?.app !== 'ivrit-studio' || file?.kind !== 'review' || !Array.isArray(file?.marks)) throw new Error('not an ivrit-studio review file');
+  if (file.version !== 1 && file.version !== 2) throw new Error(`unknown review file version: ${file.version}`);
+}
+
+/**
+ * The review with an entry recorded as seen (its card was shown); the same state when it already was.
+ * @param {ReviewState} state
+ * @param {string} id
+ * @returns {ReviewState}
+ */
+export function markSeen(state, id) {
+  const seen = state.seen ?? [];
+  return seen.includes(id) ? state : { ...state, seen: [...seen, id] };
+}
+
+/**
+ * What a later round has to look at, across all sections in data order: entries changed since their
+ * mark, and entries never seen (new ones) that are not verified yet. Each with its section.
+ * @template {{ id: string, he: string, verified?: boolean }} T
+ * @param {Array<{ id: string, items: T[] }>} sections
+ * @param {ReviewState} state
+ * @returns {Array<{ section: { id: string, items: T[] }, item: T }>}
+ */
+export function entriesToCheck(sections, state) {
+  const seen = new Set(state.seen ?? []);
+  return sections.flatMap((section) => section.items
+    .filter((item) => {
+      const status = markStatus(state.marks[item.id], item);
+      return status === 'changed' || (status === 'none' && !seen.has(item.id) && item.verified !== true);
+    })
+    .map((item) => ({ section, item })));
+}
+
+/**
+ * Entries seen before (in an earlier round) that have no mark.
+ * @template {{ id: string }} T
+ * @param {Array<{ items: T[] }>} sections
+ * @param {ReviewState} state
+ * @returns {T[]}
+ */
+export function seenUnmarked(sections, state) {
+  const seen = new Set(state.seen ?? []);
+  return sections.flatMap((section) => section.items).filter((item) => seen.has(item.id) && !state.marks[item.id]);
+}
+
+/**
+ * Marks every entry seen before without a mark as correct: the teacher's "what I saw and did not
+ * mark is fine", said once instead of entry by entry.
+ * @param {Array<{ items: Array<{ id: string, he: string }> }>} sections
+ * @param {ReviewState} state
+ * @param {number} now
+ * @returns {ReviewState}
+ */
+export function confirmSeen(sections, state, now) {
+  return seenUnmarked(sections, state).reduce((next, item) => markEntry(next, item, 'ok', '', now), state);
+}
+
+/**
+ * The review with an earlier report added: its marks and seen entries for entries that still exist.
+ * Where both have a mark, the newer one stays. Invalid marks are dropped one by one.
+ * @param {ReviewState} state
+ * @param {any} file a parsed export, version 1 or 2
+ * @param {Array<{ items: Array<{ id: string }> }>} sections
+ * @returns {{ state: ReviewState, marks: number }} marks: how many were taken from the file
+ */
+export function importReview(state, file, sections) {
+  checkReviewFile(file);
+  const ids = new Set(sections.flatMap((section) => section.items).map((item) => item.id));
+  const marks = { ...state.marks };
+  let taken = 0;
+  for (const raw of file.marks) {
+    const mark = parseMark(raw);
+    if (!mark || !ids.has(raw.id) || (marks[raw.id] && marks[raw.id].at >= mark.at)) continue;
+    marks[raw.id] = mark;
+    taken += 1;
+  }
+  const seen = [...new Set([...(state.seen ?? []), ...parseSeen(file.seen).filter((id) => ids.has(id))])];
+  return { state: { ...state, marks, seen }, marks: taken };
 }
 
 /**

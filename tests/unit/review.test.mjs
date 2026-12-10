@@ -2,7 +2,7 @@ import { describe, it } from 'node:test';
 import assert from 'node:assert/strict';
 import {
   defaultReviewState, parseReviewState, setMark, clearMark, entryLines, sectionProgress, nextUnmarked, buildExport, exportFileName,
-  entryFingerprint, markStatus, markEntry, markRestOk, verifiableIds,
+  entryFingerprint, markStatus, markEntry, markRestOk, verifiableIds, markSeen, entriesToCheck, seenUnmarked, confirmSeen, importReview,
 } from '../../assets/js/core/review.js';
 
 const NOW = Date.UTC(2026, 10, 24, 9, 30);
@@ -249,6 +249,83 @@ describe('verifiableIds', () => {
   it('refuses a file that is not a review export', () => {
     assert.throws(() => verifiableIds({ app: 'other' }, sections), /review/);
     assert.throws(() => verifiableIds({ app: 'ivrit-studio', kind: 'review', version: 3, marks: [] }, sections), /version/);
+  });
+});
+
+describe('seen entries (a later round)', () => {
+  const sections = [{ id: 's', items: [a, b] }, { id: 't', items: [c, d] }];
+
+  it('keeps the seen ids that are strings, once each, and starts with none', () => {
+    assert.deepEqual(defaultReviewState().seen, []);
+    assert.deepEqual(parseReviewState(JSON.stringify({ marks: {}, seen: ['s.a', 3, 's.a', 's.b'] })).seen, ['s.a', 's.b']);
+    assert.deepEqual(parseReviewState(JSON.stringify({ marks: {}, seen: 'x' })).seen, []);
+  });
+
+  it('records an entry as seen once', () => {
+    const state = markSeen(markSeen(defaultReviewState(), 's.a'), 's.a');
+    assert.deepEqual(state.seen, ['s.a']);
+    assert.equal(markSeen(state, 's.a'), state);
+  });
+
+  it('queues the entries changed since their mark and those never seen, in data order, with their section', () => {
+    let state = markEntry(defaultReviewState(), a, 'ok', '', NOW);
+    state = setMark(state, 's.b', 'fix', 'old', 1);
+    state = markSeen(state, 's.c');
+    const queue = entriesToCheck([{ id: 's', items: [{ ...a, he: 'ב' }, b] }, { id: 't', items: [c, d] }], state);
+    assert.deepEqual(queue.map(({ section, item }) => [section.id, item.id]), [['s', 's.a'], ['s', 's.b'], ['t', 's.d']]);
+  });
+
+  it('does not queue an entry never seen that is already verified, unless it changed since a mark', () => {
+    const verified = { ...a, verified: true };
+    assert.deepEqual(entriesToCheck([{ id: 's', items: [verified] }], defaultReviewState()), []);
+    const state = setMark(defaultReviewState(), 's.a', 'fix', 'x', 1);
+    assert.equal(entriesToCheck([{ id: 's', items: [verified] }], state).length, 1);
+  });
+
+  it('finds the entries seen before without a mark, and marks them correct on request', () => {
+    let state = markSeen(markSeen(defaultReviewState(), 's.a'), 's.c');
+    state = markEntry(state, c, 'fix', 'x', NOW);
+    assert.deepEqual(seenUnmarked(sections, state).map((item) => item.id), ['s.a']);
+    const after = confirmSeen(sections, state, NOW + 1);
+    assert.equal(markStatus(after.marks['s.a'], a), 'ok');
+    assert.equal(after.marks['s.c'], state.marks['s.c']);
+    assert.equal(after.marks['s.b'], undefined);
+  });
+
+  it('lists the seen entries in the export, in data order', () => {
+    const state = markSeen(markSeen(defaultReviewState(), 's.d'), 's.a');
+    assert.deepEqual(buildExport(state, sections, NOW).seen, ['s.a', 's.d']);
+  });
+});
+
+describe('importReview', () => {
+  const sections = [{ id: 's', items: [a, b, c] }];
+
+  it('adds the marks and seen entries of an earlier report for entries that still exist', () => {
+    const file = { app: 'ivrit-studio', kind: 'review', version: 1, marks: [
+      { id: 's.a', verdict: 'fix', comment: 'omit', at: 5 }, { id: 'gone.x', verdict: 'ok', comment: '', at: 5 },
+    ] };
+    const { state, marks } = importReview(defaultReviewState(), { ...file, seen: ['s.a', 's.c', 'gone.x'] }, sections);
+    assert.equal(marks, 1);
+    assert.deepEqual(state.marks, { 's.a': { verdict: 'fix', comment: 'omit', at: 5 } });
+    assert.deepEqual(state.seen, ['s.a', 's.c']);
+    assert.equal(markStatus(state.marks['s.a'], a), 'changed');
+  });
+
+  it('keeps a newer mark of this browser and takes a newer one from the file, with its fingerprint', () => {
+    let local = markEntry(defaultReviewState(), a, 'ok', '', 10);
+    local = markEntry(local, b, 'ok', '', 10);
+    const file = buildExport(markEntry(markEntry(defaultReviewState(), a, 'fix', 'older', 5), b, 'fix', 'newer', 20), sections, 30);
+    const { state, marks } = importReview(local, file, sections);
+    assert.equal(marks, 1);
+    assert.equal(state.marks['s.a'], local.marks['s.a']);
+    assert.deepEqual(state.marks['s.b'], { verdict: 'fix', comment: 'newer', at: 20, fp: entryFingerprint(b) });
+  });
+
+  it('drops invalid marks one by one and refuses a file that is not a review report', () => {
+    const file = { app: 'ivrit-studio', kind: 'review', version: 2, marks: [{ id: 's.a', verdict: 'maybe' }, { id: 's.b', verdict: 'ok', at: 'x' }, 7] };
+    assert.deepEqual(importReview(defaultReviewState(), file, sections).state.marks, { 's.b': { verdict: 'ok', comment: '', at: 0 } });
+    assert.throws(() => importReview(defaultReviewState(), { app: 'other' }, sections), /review/);
   });
 });
 

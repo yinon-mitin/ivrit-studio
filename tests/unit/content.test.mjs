@@ -112,6 +112,10 @@ describe('resolveRoute', () => {
     assert.deepEqual(resolveRoute('#/review/countries', index), { name: 'review', section: 'countries' });
   });
 
+  it('opens the queue of changed and new entries at #/review/todo', () => {
+    assert.deepEqual(resolveRoute('#/review/todo', index), { name: 'review', section: null, queue: true });
+  });
+
   it('opens the review list for a section that does not exist', () => {
     assert.deepEqual(resolveRoute('#/review/nowhere', index), { name: 'review', section: null });
   });

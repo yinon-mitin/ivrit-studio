@@ -38,13 +38,17 @@ export const groupAnchor = (sectionId, groupId) => `${sectionId}-${groupId}`;
  */
 export const partOf = (index, sectionId) => index.parts.find((part) => part.sections.includes(sectionId));
 
+/** The review address of the queue of changed and new entries (`#/review/todo`). */
+export const REVIEW_QUEUE = 'todo';
+
 /**
  * The screen for a hash (SPEC Routing): `#/` the contents, `#/<part>[/<section>[/<group>]]` a part page
  * scrolled to the section or group. Old `#/<section>[/<group>]` links open the section in its part.
- * `#/review[/<section>]` is the teacher's review of the dictionary (SPEC Review). Anything else opens the contents.
+ * `#/review[/<section>]` is the teacher's review of the dictionary (SPEC Review), `#/review/todo` its queue of
+ * changed and new entries. Anything else opens the contents.
  * @param {string} hash
  * @param {{ parts: Part[] }} index
- * @returns {{ name: 'contents' } | { name: 'review', section: string | null } | { name: 'part', part: string, section: string | null, group: string | null }}
+ * @returns {{ name: 'contents' } | { name: 'review', section: string | null, queue?: true } | { name: 'part', part: string, section: string | null, group: string | null }}
  */
 export function resolveRoute(hash, index) {
   let segments;
@@ -54,6 +58,7 @@ export function resolveRoute(hash, index) {
     return { name: 'contents' };
   }
   const [first, second, third] = segments;
+  if (first === 'review' && second === REVIEW_QUEUE) return { name: 'review', section: null, queue: true };
   if (first === 'review') return { name: 'review', section: index.parts.some((p) => p.sections.includes(second)) ? second : null };
   const part = index.parts.find((p) => p.id === first);
   if (part) {

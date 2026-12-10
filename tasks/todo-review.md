@@ -21,6 +21,7 @@ Plan: approved 2026-12-10 (`~/.claude/plans/fancy-waddling-chipmunk-…md`). Fil
 - [ ] `family.arus`, `family.dod`, `family.nekhed`, `family.yeled`, `animals.aryeh`: her comments only name the related word and its meaning (the card did not show it, C2). Nothing else to change?
 
 ## Next
-- [ ] Deploy (`git push`, owner), then she re-checks: "check again" entries, then each section with "Mark the remaining N correct", and exports.
+- [x] Deployed 2026-12-10 (`b0138f2`). Next: she re-checks: "check again" entries, then each section with "Mark the remaining N correct", and exports.
 - [ ] `node scripts/review-verify.mjs <new file>`, then with `--write` after the owner's go-ahead (verified: true).
-- [ ] Close E3 when pushed; close E4 by taking the contents page off the full data load (section summary in `index.json`), test back to 200 KB, by 2027-03-10.
+- [x] E3 closed (pushed in `b0138f2`).
+- [ ] Close E4 by taking the contents page off the full data load (section summary in `index.json`), test back to 200 KB, by 2027-03-10.

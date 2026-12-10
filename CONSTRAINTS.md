@@ -60,7 +60,6 @@ These rows have their tool wired but nothing to run yet. The task that creates t
 
 | ID | Rule | Path | Reason | Owner | Expires |
 |----|------|------|--------|-------|---------|
-| E3 | Floor: no assertion removed | `tests/unit/review.test.mjs` (4 assertions), `tests/e2e/review.spec.mjs` (1 assertion) | The teacher's review of 2026-12-09 (plan approved by the owner on 2026-12-10): the export becomes version 2 (`version: 1` → `2`, twice), a comment stays when a fix is switched to correct (`''` → the comment), and progress counts entries changed since their mark (`changed` added to two expected objects). Edited, not removed; the guard reads any edited assertion as a removed one. | @yinon-mitin (approved in conversation, 2026-12-10) | 2027-03-01, or when this work is pushed |
 | E4 | Page weight: first load ≤ 200 KB | `tests/e2e/quality.spec.mjs` (first-load test: 200 KB → 210 KB) | The teacher's review of 2026-12-09 adds about 3.4 KB (gzipped) of content; main was already at 199.0 KB because the contents page `#/` loads all 42 section files (96 KB) for titles, icons and counts. The owner chose a temporary limit of 210 KB over cutting her corrections (2026-12-10). Close by moving the section summary into `index.json` (or another way off the first load) and setting the test back to 200 KB. | @yinon-mitin (approved in conversation, 2026-12-10) | 2027-03-10 |
 
 New rows need the owner's approval in the conversation and an expiry ≤ 90 days.
@@ -68,3 +67,4 @@ New rows need the owner's approval in the conversation and an expiry ≤ 90 days
 Closed:
 - E1 (2026-10-20 to 2026-10-20): tests and the "One screen" rule removed with Blitz, progress, Anki and weeks in the pivot to a cheatsheet (`tasks/plan.md` Tasks 1–9). Closed when that work was pushed (`64e6680`); owner @yinon-mitin.
 - E2 (2026-10-21 to 2026-10-21): two letter-grid assertions in `tests/e2e/cheatsheet.spec.mjs` changed from 5–6 to 9 letters per row on phones (Task 37, compact alphabet). Closed when that work was pushed (`a6ee91f`); owner @yinon-mitin.
+- E3 (2026-12-10 to 2026-12-10): five review assertions in `tests/unit/review.test.mjs` and `tests/e2e/review.spec.mjs` edited for export version 2, comments kept on a correct mark and the `changed` count (the teacher's review of 2026-12-09). Closed when that work was pushed (`b0138f2`); owner @yinon-mitin.

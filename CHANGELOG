@@ -5,6 +5,7 @@ Format: [Keep a Changelog](https://keepachangelog.com/en/1.1.0/).
 ## [Unreleased]
 
 ### Added
+- Review shows entries verified in the data as checked ("Already verified", counted as correct, skipped when stepping through a section), ticks finished sections, and puts "Check what changed and what is new (N)" at the top, so new words show up by themselves and are checked in a few keystrokes; "Nothing new to check" when there are none.
 - Review, next round: the review remembers which entries were shown (`seen`, also in the export). "Load a report" adds an earlier export to this browser's marks (the newer mark wins); "Check what changed and what is new" (`#/review/todo`) walks only through entries changed since their mark and new ones, across all sections; "Mark the entries seen last time without a mark as correct" confirms them in one go.
 - Review, after the teacher's first pass (2026-12-09): an entry changed since its mark comes back as "check again" with her old comment; "Mark the remaining N correct" at the end of a section; related words on the card show their meaning; a second press of the same verdict no longer drops a comment ("Remove mark" does), and a fix without a comment shows a hint. Export version 2 (`status`, `fp`, `summary.changed`). `scripts/review-verify.mjs` lists the entries a review file confirms (`--write` sets `verified: true`).
 - Optional entry field `formsPlain`: the plain spelling of forms (e.g. אדומה, not אדמה, with nikud off); `related[].plain` is now in the Data Contract and validated; search finds both.

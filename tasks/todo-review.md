@@ -18,6 +18,9 @@ Plan: approved 2026-12-10 (`~/.claude/plans/fancy-waddling-chipmunk-…md`). Fil
 ## Verified from round 1 (2026-12-10)
 - [x] Owner's decision: "Next" in round 1 counts as correct. 908 entries set `verified: true` (11 correct + 897 passed unchanged); 939 of 1082 verified. Left for round 2: 131 fixes, 4 changed without a mark (arukhat-tzohorayim, ha-kol-beyakhad, kama-ha-kol, kulam), 8 new.
 
+## Review shows verified entries and new words (2026-12-10)
+- [x] `verified: true` counts as checked in `#/review`; finished sections ticked; "Check what changed and what is new (N)" at the top. Her screen without any file: 939 correct · 143 to check (8 of 42 sections ticked). The round-1 file is now optional: it only brings back her old comments on the 131 fixes.
+
 ## Expected on her device after deploy
 11 correct · 0 to fix · 131 to check again · 940 not checked (1082).
 

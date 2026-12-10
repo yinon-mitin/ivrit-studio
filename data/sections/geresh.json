@@ -9,10 +9,10 @@
     {"id": "words", "title": {"en": "Words", "ru": "Слова"}}
   ],
   "items": [
-    {"id": "geresh.gimel", "he": "ג׳", "translit": "j", "en": "Gimel with geresh", "ru": "Гимель с чупчиком", "group": "sounds", "verified": false},
-    {"id": "geresh.tzadi", "he": "צ׳", "translit": "ch", "en": "Tzadi with geresh", "ru": "Цади с чупчиком", "group": "sounds", "verified": false},
-    {"id": "geresh.zayin", "he": "ז׳", "translit": "zh", "en": "Zayin with geresh", "ru": "Заин с чупчиком", "group": "sounds", "verified": false},
-    {"id": "geresh.double-vav", "he": "וו", "translit": "v / w", "en": "Double vav in loanwords", "ru": "Двойной вав в заимствованиях", "group": "sounds", "verified": false},
+    {"id": "geresh.gimel", "he": "ג׳", "translit": "j", "en": "Gimel with geresh", "ru": "Гимель с чупчиком", "group": "sounds", "note": {"en": "As in ג׳וֹרְג׳, Jorj: “George”.", "ru": "Как в ג׳וֹרְג׳, Jorj: «Джордж»."}, "verified": false},
+    {"id": "geresh.tzadi", "he": "צ׳", "translit": "ch", "en": "Tzadi with geresh", "ru": "Цади с чупчиком", "group": "sounds", "note": {"en": "As in צֶ׳רְצִ׳יל, Cherchil: “Churchill”.", "ru": "Как в צֶ׳רְצִ׳יל, Cherchil: «Черчилль»."}, "verified": false},
+    {"id": "geresh.zayin", "he": "ז׳", "translit": "zh", "en": "Zayin with geresh", "ru": "Заин с чупчиком", "group": "sounds", "note": {"en": "As in זָ׳קֶט, Zhaket: “jacket”.", "ru": "Как в זָ׳קֶט, Zhaket: «пиджак»."}, "verified": false},
+    {"id": "geresh.double-vav", "he": "וו", "translit": "w / v", "en": "Double vav: w in loanwords, v without nikud", "ru": "Двойной вав: w в заимствованиях, v без огласовок", "group": "sounds", "note": {"en": "In loanwords וו is w: צ׳יוואווה, chiwawa. In text without nikud, וו in the middle of a word is v, so that it is not read as o or u: מזוודה, mizvada.", "ru": "В заимствованиях וו — это w: צ׳יוואווה, chiwawa. В тексте без огласовок וו в середине слова — это v, чтобы его не прочли как o или u: מזוודה, mizvada."}, "verified": false},
     {"id": "geresh.jeans", "he": "גִ׳ינְס", "translit": "Jins", "en": "jeans", "ru": "джинсы", "group": "words", "verified": false},
     {"id": "geresh.sergio", "he": "סֶרְגִ׳יוֹ", "translit": "Serjio", "en": "Sergio", "ru": "Серджио", "group": "words", "verified": false},
     {"id": "geresh.chile", "he": "צִ׳ילֶה", "translit": "Chile", "en": "Chile (country)", "ru": "Чили (страна)", "group": "words", "verified": false},
@@ -20,6 +20,10 @@
     {"id": "geresh.chips", "he": "צִ׳יפְּס", "translit": "Chips", "en": "French fries", "ru": "картошка фри", "group": "words", "verified": false},
     {"id": "geresh.geneva", "he": "זֶ׳נֶבָה", "translit": "Zheneva", "en": "Geneva", "ru": "Женева", "group": "words", "verified": false},
     {"id": "geresh.whisky", "he": "וִיסְקִי", "translit": "Viski", "en": "whisky", "ru": "виски", "group": "words", "note": {"en": "Also written וויסקי", "ru": "Также пишут וויסקי"}, "verified": false},
-    {"id": "geresh.whatsapp", "he": "וואטסאפ", "translit": "Votsap", "en": "WhatsApp", "ru": "Ватсап", "group": "words", "note": {"en": "Also written ווטסאפ", "ru": "Также пишут ווטסאפ"}, "verified": false}
+    {"id": "geresh.whatsapp", "he": "וואטסאפ", "translit": "Votsap", "en": "WhatsApp", "ru": "Ватсап", "group": "words", "note": {"en": "Also written ווטסאפ", "ru": "Также пишут ווטסאפ"}, "verified": false},
+    {"id": "geresh.george", "he": "ג׳וֹרְג׳", "translit": "Jorj", "en": "George", "ru": "Джордж", "group": "words", "verified": false},
+    {"id": "geresh.churchill", "he": "צֶ׳רְצִ׳יל", "translit": "Cherchil", "en": "Churchill", "ru": "Черчилль", "group": "words", "verified": false},
+    {"id": "geresh.jacket", "he": "זָ׳קֶט", "translit": "Zhaket", "en": "jacket", "ru": "пиджак, куртка", "group": "words", "verified": false},
+    {"id": "geresh.chihuahua", "he": "צ׳יוואווה", "translit": "Chiwawa", "en": "chihuahua (dog)", "ru": "чихуахуа (собака)", "group": "words", "verified": false}
   ]
 }

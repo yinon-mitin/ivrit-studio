@@ -13,9 +13,9 @@
     {"id": "things.sefer", "he": "סֵפֶר", "translit": "Sefer", "en": "book", "ru": "книга", "group": "study", "note": {"en": "With the article: ha-sefer (see Possession).", "ru": "С артиклем: ha-sefer (см. «Принадлежность»)."}, "verified": false},
     {"id": "things.makhberet", "he": "מַחְבֶּרֶת", "translit": "Makhberet", "en": "notebook", "ru": "тетрадь", "group": "study", "verified": false},
     {"id": "things.et", "he": "עֵט", "translit": "Et", "en": "pen", "ru": "ручка", "group": "study", "verified": false},
-    {"id": "things.iparon", "he": "עִפָּרוֹן", "plain": "עיפרון", "translit": "Iparon", "en": "pencil", "ru": "карандаш", "group": "study", "verified": false},
-    {"id": "things.mokhek", "he": "מוֹחֵק", "translit": "Mokhek", "en": "eraser", "ru": "ластик", "group": "study", "verified": false},
-    {"id": "things.neyar", "he": "נְיָר", "plain": "נייר", "translit": "Neyar", "en": "paper", "ru": "бумага", "group": "study", "verified": false},
+    {"id": "things.iparon", "he": "עִפָּרוֹן", "plain": "עיפרון", "translit": "Iparon", "en": "pencil", "ru": "карандаш", "group": "study", "related": [{"he": "עֶפְרוֹנוֹת", "plain": "עפרונות", "translit": "Efronot", "en": "pencils", "ru": "карандаши"}], "verified": false},
+    {"id": "things.mokhek", "he": "מוֹחֵק", "translit": "Mokhek", "en": "eraser", "ru": "ластик", "group": "study", "related": [{"he": "מַחַק", "translit": "Makhak", "en": "eraser (the standard word)", "ru": "ластик (нормативное слово)"}], "note": {"en": "Everyone says mokhek; the dictionary word is makhak.", "ru": "Все говорят mokhek, а по словарю правильно makhak."}, "verified": false},
+    {"id": "things.neyar", "he": "נְיָר", "plain": "נייר", "translit": "Neyar", "en": "paper", "ru": "бумага", "group": "study", "related": [{"he": "נְיָרוֹת", "plain": "ניירות", "translit": "Neyarot", "en": "papers", "ru": "бумаги"}], "verified": false},
     {"id": "things.daf", "he": "דַּף", "translit": "Daf", "en": "sheet, page", "ru": "лист, страница", "group": "study", "verified": false},
     {"id": "things.mikhtav", "he": "מִכְתָּב", "translit": "Mikhtav", "en": "letter (mail)", "ru": "письмо", "group": "study", "note": {"en": "Not the letter of the alphabet: that is ot (see Alphabet).", "ru": "Не буква алфавита: та — ot (см. «Алфавит»)."}, "verified": false},
     {"id": "things.maatafa", "he": "מַעֲטָפָה", "translit": "Ma'atafa", "en": "envelope", "ru": "конверт", "group": "study", "verified": false},
@@ -31,11 +31,12 @@
     {"id": "things.makhshev", "he": "מַחְשֵׁב", "translit": "Makhshev", "en": "computer", "ru": "компьютер", "group": "tech", "verified": false},
     {"id": "things.makhshev-nayad", "he": "מַחְשֵׁב נַיָּד", "plain": "מחשב נייד", "translit": "Makhshev nayad", "en": "laptop", "ru": "ноутбук", "group": "tech", "verified": false},
     {"id": "things.telefon", "he": "טֶלֶפוֹן", "translit": "Telefon", "en": "phone", "ru": "телефон", "group": "tech", "verified": false},
-    {"id": "things.metaen", "he": "מְטַעֵן", "translit": "Metaen", "en": "charger", "ru": "зарядка", "group": "tech", "verified": false},
+    {"id": "things.metaen", "he": "מַטְעֵן", "translit": "Mat'en", "en": "charger", "ru": "зарядка", "group": "tech", "verified": false},
     {"id": "things.oznayot", "he": "אוֹזְנִיּוֹת", "translit": "Oznayot", "en": "headphones", "ru": "наушники", "group": "tech", "verified": false},
     {"id": "things.mikledet", "he": "מִקְלֶדֶת", "translit": "Mikledet", "en": "keyboard", "ru": "клавиатура", "group": "tech", "verified": false},
     {"id": "things.akhbar", "he": "עַכְבָּר", "translit": "Akhbar", "en": "mouse (computer)", "ru": "мышь (компьютерная)", "group": "tech", "note": {"en": "The animal is the same word (see Animals).", "ru": "Зверёк — то же слово (см. «Животные»)."}, "verified": false},
-    {"id": "things.masakh", "he": "מָסָךְ", "translit": "Masakh", "en": "screen", "ru": "экран", "group": "tech", "verified": false},
+    {"id": "things.masakh", "he": "מָסָךְ", "translit": "Masakh", "en": "screen", "ru": "экран", "group": "tech", "note": {"en": "Today mostly the screen of a cinema or a theatre; the screen of a computer is tzag.", "ru": "Сегодня так говорят в основном об экране в кино или театре; экран компьютера — tzag."}, "verified": false},
+    {"id": "things.tzag", "he": "צַג", "translit": "Tzag", "en": "screen, monitor (of a computer)", "ru": "экран, монитор (компьютера)", "group": "tech", "verified": false},
     {"id": "things.matzlema", "he": "מַצְלֵמָה", "translit": "Matzlema", "en": "camera", "ru": "камера, фотоаппарат", "group": "tech", "verified": false}
   ]
 }

@@ -32,7 +32,7 @@
     {"id": "time.today", "he": "הַיּוֹם", "translit": "Hayom", "en": "today", "ru": "сегодня", "group": "when", "verified": false},
     {"id": "time.tomorrow", "he": "מָחָר", "translit": "Makhar", "en": "tomorrow", "ru": "завтра", "group": "when", "verified": false},
     {"id": "time.yesterday", "he": "אֶתְמוֹל", "translit": "Etmol", "en": "yesterday", "ru": "вчера", "group": "when", "verified": false},
-    {"id": "time.day-after-tomorrow", "he": "מָחֳרָתַיִם", "plain": "מחרתיים", "translit": "Mokhoratayim", "en": "the day after tomorrow", "ru": "послезавтра", "group": "when", "verified": false},
+    {"id": "time.day-after-tomorrow", "he": "מָחֳרָתַיִם", "plain": "מוחרתיים", "translit": "Mokhoratayim", "en": "the day after tomorrow", "ru": "послезавтра", "group": "when", "verified": false},
     {"id": "time.day-before-yesterday", "he": "שִׁלְשׁוֹם", "translit": "Shilshom", "en": "the day before yesterday", "ru": "позавчера", "group": "when", "verified": false},
     {"id": "time.day", "he": "יוֹם", "translit": "Yom", "en": "day", "ru": "день", "group": "when", "related": [{"he": "יָמִים", "translit": "Yamim", "en": "days", "ru": "дни"}], "verified": false},
     {"id": "time.week", "he": "שָׁבוּעַ", "translit": "Shavu'a", "en": "week", "ru": "неделя", "group": "when", "related": [{"he": "שָׁבוּעוֹת", "translit": "Shavu'ot", "en": "weeks", "ru": "недели"}], "verified": false},
@@ -42,7 +42,7 @@
     {"id": "time.hour", "he": "שָׁעָה", "translit": "Sha'a", "en": "hour; time (on the clock)", "ru": "час; время (на часах)", "group": "when", "verified": false},
     {"id": "time.minute", "he": "דַּקָּה", "translit": "Daka", "en": "minute", "ru": "минута", "group": "when", "verified": false},
     {"id": "time.morning", "he": "בֹּקֶר", "plain": "בוקר", "translit": "Boker", "en": "morning", "ru": "утро", "group": "when", "verified": false},
-    {"id": "time.noon", "he": "צָהֳרַיִם", "plain": "צהריים", "translit": "Tzohorayim", "en": "noon, early afternoon", "ru": "полдень, день", "group": "when", "verified": false},
+    {"id": "time.noon", "he": "צָהֳרַיִם", "plain": "צוהריים", "translit": "Tzohorayim", "en": "noon, early afternoon", "ru": "полдень, день", "group": "when", "verified": false},
     {"id": "time.evening", "he": "עֶרֶב", "translit": "Erev", "en": "evening", "ru": "вечер", "group": "when", "verified": false},
     {"id": "time.night", "he": "לַיְלָה", "translit": "Layla", "en": "night", "ru": "ночь", "group": "when", "verified": false}
   ]

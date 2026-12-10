@@ -15,7 +15,7 @@
     {"id": "infinitives.likro", "he": "לִקְרֹא", "plain": "לקרוא", "translit": "Likro", "en": "to read", "ru": "читать", "group": "pattern", "verified": false},
     {"id": "infinitives.ledaber", "he": "לְדַבֵּר", "translit": "Ledaber", "en": "to speak", "ru": "говорить", "group": "pattern", "verified": false},
     {"id": "infinitives.lekabel", "he": "לְקַבֵּל", "translit": "Lekabel", "en": "to receive, to get", "ru": "получать, принимать", "group": "pattern", "verified": false},
-    {"id": "infinitives.letayel", "he": "לְטַיֵּל", "translit": "Letayel", "en": "to stroll, to travel around", "ru": "гулять, путешествовать", "group": "pattern", "verified": false},
+    {"id": "infinitives.letayel", "he": "לְטַיֵּל", "plain": "לטייל", "translit": "Letayel", "en": "to stroll, to travel around", "ru": "гулять, путешествовать", "group": "pattern", "verified": false},
     {"id": "infinitives.lekhapes", "he": "לְחַפֵּשׂ", "translit": "Lekhapes", "en": "to look for, to search", "ru": "искать", "group": "pattern", "verified": false},
     {"id": "infinitives.lilmod", "he": "לִלְמֹד", "plain": "ללמוד", "translit": "Lilmod", "en": "to study, to learn", "ru": "учиться, изучать", "group": "pattern", "verified": false},
     {"id": "infinitives.la-avod", "he": "לַעֲבֹד", "plain": "לעבוד", "translit": "La'avod", "en": "to work", "ru": "работать", "group": "pattern", "verified": false},

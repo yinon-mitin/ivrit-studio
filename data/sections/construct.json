@@ -42,6 +42,7 @@
     {
       "id": "construct.kitat-ivrit",
       "he": "כִּתַּת עִבְרִית",
+      "plain": "כיתת עברית",
       "translit": "Kitat ivrit",
       "en": "a Hebrew class",
       "ru": "класс иврита, курс иврита",
@@ -49,6 +50,7 @@
       "related": [
         {
           "he": "כִּתָּה",
+          "plain": "כיתה",
           "translit": "Kita",
           "en": "a class",
           "ru": "класс"
@@ -63,6 +65,7 @@
     {
       "id": "construct.mitat-ha-yeled",
       "he": "מִטַּת הַיֶּלֶד",
+      "plain": "מיטת הילד",
       "translit": "Mitat ha-yeled",
       "en": "the child's bed",
       "ru": "кровать ребёнка",
@@ -70,6 +73,7 @@
       "related": [
         {
           "he": "מִטָּה",
+          "plain": "מיטה",
           "translit": "Mita",
           "en": "a bed",
           "ru": "кровать"
@@ -79,7 +83,8 @@
     },
     {
       "id": "construct.dirat-shutafim",
-      "he": "דִּירַת שׁוּתָּפִים",
+      "he": "דִּירַת שֻׁתָּפִים",
+      "plain": "דירת שותפים",
       "translit": "Dirat shutafim",
       "en": "a shared flat",
       "ru": "квартира с соседями (съёмная на нескольких)",
@@ -97,6 +102,7 @@
     {
       "id": "construct.ginat-ha-bayit",
       "he": "גִּנַּת הַבַּיִת",
+      "plain": "גינת הבית",
       "translit": "Ginat ha-bayit",
       "en": "the garden of the house",
       "ru": "сад дома",
@@ -104,6 +110,7 @@
       "related": [
         {
           "he": "גִּנָּה",
+          "plain": "גינה",
           "translit": "Gina",
           "en": "a garden",
           "ru": "сад"
@@ -114,6 +121,7 @@
     {
       "id": "construct.morat-ha-kita",
       "he": "מוֹרַת הַכִּתָּה",
+      "plain": "מורת הכיתה",
       "translit": "Morat ha-kita",
       "en": "the class teacher (f.)",
       "ru": "классная руководительница, учительница класса",
@@ -156,6 +164,7 @@
     {
       "id": "construct.khavrey-ha-kita",
       "he": "חַבְרֵי הַכִּתָּה",
+      "plain": "חברי הכיתה",
       "translit": "Khavrey ha-kita",
       "en": "the members of the class, classmates",
       "ru": "члены класса, одноклассники",
@@ -266,6 +275,7 @@
     {
       "id": "construct.ha-mora-shel-ha-kita",
       "he": "הַמּוֹרָה שֶׁל הַכִּתָּה",
+      "plain": "המורה של הכיתה",
       "translit": "Ha-mora shel ha-kita",
       "en": "the teacher of the class",
       "ru": "учительница класса",

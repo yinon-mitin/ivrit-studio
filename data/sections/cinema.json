@@ -11,10 +11,10 @@
     {"id": "sentences", "title": {"en": "Sentences", "ru": "Фразы"}}
   ],
   "items": [
-    {"id": "cinema.kolnoa", "he": "קוֹלְנוֹעַ", "translit": "Kolno'a", "en": "cinema", "ru": "кино, кинематограф", "group": "places", "note": {"en": "Also “going to the movies”: ani holekh la-kolno'a.", "ru": "Так же говорят «иду в кино»: ani holekh la-kolno'a."}, "verified": false},
+    {"id": "cinema.kolnoa", "he": "קוֹלְנוֹעַ", "translit": "Kolno'a", "en": "cinema, movie theatre", "ru": "кинотеатр, кино", "group": "places", "note": {"en": "The cinema as a place, short for beit kolno'a (which is hardly said now). Also “going to the movies”: ani holekh la-kolno'a.", "ru": "Кинотеатр как место, сокращение от beit kolno'a (так теперь почти не говорят). Так же говорят «иду в кино»: ani holekh la-kolno'a."}, "verified": false},
     {"id": "cinema.beit-kolnoa", "he": "בֵּית קוֹלְנוֹעַ", "translit": "Beit kolno'a", "en": "cinema (the building)", "ru": "кинотеатр", "group": "places", "related": [{"he": "בָּתֵּי קוֹלְנוֹעַ", "translit": "Batei kolno'a", "en": "cinema (pl.)", "ru": "кинотеатр (мн.)"}], "verified": false},
     {"id": "cinema.ulam", "he": "אוּלָם", "translit": "Ulam", "en": "hall, auditorium", "ru": "зал", "group": "places", "related": [{"he": "אוּלָמוֹת", "translit": "Ulamot", "en": "hall (pl.)", "ru": "зал (мн.)"}], "verified": false},
-    {"id": "cinema.masakh", "he": "מָסָךְ", "translit": "Masakh", "en": "screen", "ru": "экран", "group": "places", "related": [{"he": "מְסָכִים", "translit": "Mesakhim", "en": "screen (pl.)", "ru": "экран (мн.)"}], "verified": false},
+    {"id": "cinema.masakh", "he": "מָסָךְ", "translit": "Masakh", "en": "screen", "ru": "экран", "group": "places", "related": [{"he": "מָסַכִּים", "translit": "Masakhim", "en": "screen (pl.)", "ru": "экран (мн.)"}], "verified": false},
     {"id": "cinema.shura", "he": "שׁוּרָה", "translit": "Shura", "en": "row", "ru": "ряд", "group": "places", "related": [{"he": "שׁוּרוֹת", "translit": "Shurot", "en": "row (pl.)", "ru": "ряд (мн.)"}], "verified": false},
     {"id": "cinema.kartis-laseret", "he": "כַּרְטִיס לַסֶּרֶט", "translit": "Kartis laseret", "en": "a ticket to the film", "ru": "билет на фильм", "group": "places", "verified": false},
     {"id": "cinema.popkorn", "he": "פּוֹפְּקוֹרְן", "translit": "Popkorn", "en": "popcorn", "ru": "попкорн", "group": "places", "verified": false},
@@ -25,14 +25,14 @@
     {"id": "cinema.drama", "he": "דְּרָמָה", "translit": "Drama", "en": "drama", "ru": "драма", "group": "films", "verified": false},
     {"id": "cinema.seret-eima", "he": "סֶרֶט אֵימָה", "translit": "Seret eima", "en": "horror film", "ru": "фильм ужасов", "group": "films", "verified": false},
     {"id": "cinema.seret-dokumentari", "he": "סֶרֶט דּוֹקוּמֶנְטָרִי", "translit": "Seret dokumentari", "en": "documentary", "ru": "документальный фильм", "group": "films", "verified": false},
-    {"id": "cinema.sidra", "he": "סִדְרָה", "translit": "Sidra", "en": "series, TV series", "ru": "сериал, серия", "group": "films", "related": [{"he": "סִדְרוֹת", "translit": "Sidrot", "en": "series (pl.)", "ru": "сериалы (мн.)"}], "verified": false},
+    {"id": "cinema.sidra", "he": "סִדְרָה", "translit": "Sidra", "en": "series, TV series", "ru": "сериал, серия", "group": "films", "related": [{"he": "סְדָרוֹת", "translit": "Sdarot", "en": "series (pl.)", "ru": "сериалы (мн.)"}], "verified": false},
     {"id": "cinema.treiler", "he": "טְרֵיילֶר", "translit": "Treiler", "en": "trailer", "ru": "трейлер", "group": "films", "verified": false},
-    {"id": "cinema.sakhkan", "he": "שַׂחְקָן", "translit": "Sakhkan", "en": "actor", "ru": "актёр", "group": "people", "related": [{"he": "שַׂחְקָנִית", "translit": "Sakhkanit", "en": "actress", "ru": "актриса"}, {"he": "שַׂחְקָנִים", "translit": "Sakhkanim", "en": "actors (pl.)", "ru": "актёры (мн.)"}], "verified": false},
+    {"id": "cinema.sakhkan", "he": "שַׂחְקָן", "translit": "Sakhkan", "en": "actor", "ru": "актёр", "group": "people", "related": [{"he": "שַׂחְקָנִית", "translit": "Sakhkanit", "en": "actress", "ru": "актриса"}, {"he": "שַׂחְקָנִים", "translit": "Sakhkanim", "en": "actors (pl.)", "ru": "актёры (мн.)"}, {"he": "שַׂחְקָנִיּוֹת", "plain": "שחקניות", "translit": "Sakhkaniyot", "en": "actresses (pl.)", "ru": "актрисы (мн.)"}], "verified": false},
     {"id": "cinema.bamai", "he": "בַּמַּאי", "translit": "Bamai", "en": "director (m.)", "ru": "режиссёр", "group": "people", "related": [{"he": "בַּמָּאִית", "translit": "Bamait", "en": "director (f.)", "ru": "режиссёр (ж.)"}], "verified": false},
     {"id": "cinema.tasrit", "he": "תַּסְרִיט", "translit": "Tasrit", "en": "script, screenplay", "ru": "сценарий", "group": "people", "verified": false},
     {"id": "cinema.ani-rotze-lalekhet", "he": "אֲנִי רוֹצֶה לָלֶכֶת לַקּוֹלְנוֹעַ", "translit": "Ani rotze lalekhet lakolno'a", "en": "I want to go to the cinema (m.)", "ru": "я хочу пойти в кино (м.)", "group": "sentences", "verified": false},
     {"id": "cinema.ma-makrinim", "he": "מָה מַקְרִינִים?", "translit": "Ma makrinim?", "en": "what is on?", "ru": "что идёт?", "group": "sentences", "verified": false},
     {"id": "cinema.matay-matkhil", "he": "מָתַי מַתְחִיל הַסֶּרֶט?", "translit": "Matay matkhil haseret?", "en": "when does the film start?", "ru": "когда начинается фильм?", "group": "sentences", "verified": false},
-    {"id": "cinema.haseret-haya-meanyen", "he": "הַסֶּרֶט הָיָה מְעַנְיֵן", "translit": "Haseret haya me'anyen", "en": "the film was interesting", "ru": "фильм был интересный", "group": "sentences", "note": {"en": "Haya is the past of “to be” (see Verbs).", "ru": "Haya — прошедшее время от «быть» (см. «Глаголы»)."}, "verified": false}
+    {"id": "cinema.haseret-haya-meanyen", "he": "הַסֶּרֶט הָיָה מְעַנְיֵן", "plain": "הסרט היה מעניין", "translit": "Haseret haya me'anyen", "en": "the film was interesting", "ru": "фильм был интересный", "group": "sentences", "note": {"en": "Haya is the past of “to be” (see Verbs).", "ru": "Haya — прошедшее время от «быть» (см. «Глаголы»)."}, "verified": false}
   ]
 }

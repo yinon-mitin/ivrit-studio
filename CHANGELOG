@@ -5,6 +5,9 @@ Format: [Keep a Changelog](https://keepachangelog.com/en/1.1.0/).
 ## [Unreleased]
 
 ### Added
+- Review, after the teacher's first pass (2026-12-09): an entry changed since its mark comes back as "check again" with her old comment; "Mark the remaining N correct" at the end of a section; related words on the card show their meaning; a second press of the same verdict no longer drops a comment ("Remove mark" does), and a fix without a comment shows a hint. Export version 2 (`status`, `fp`, `summary.changed`). `scripts/review-verify.mjs` lists the entries a review file confirms (`--write` sets `verified: true`).
+- Optional entry field `formsPlain`: the plain spelling of forms (e.g. אדומה, not אדמה, with nikud off); `related[].plain` is now in the Data Contract and validated; search finds both.
+- Content from the teacher's review: plurals and singulars, colloquial alternatives (יחד, נס, נעים מאוד, מדיח, אקסית), Amharic, and new entries בכיף, הביתה, אפשר באשראי?, צג and four geresh examples (George, Churchill, jacket, chihuahua).
 - Dictionary review for the teacher at `#/review` (not linked from the site): one card per entry with the Hebrew with and without nikud (also forms, related words and variants), "Correct" / "Needs a fix" with a comment, keys 1 / 2 and arrows, progress per section, and "Export marks" to a JSON file. Marks live in this browser; its code and styles (`assets/css/review.css`) load only on that address. `core/review.js`, `ui/review.js`, SPEC "Проверка словаря".
 - Rule "Lalekhet or letayel?" in Place & direction (new group `go-stroll`): lalekhet takes le- (to) or me- (from), letayel only be- (in); with examples.
 - Verbs `metayel` (strolls) and `mekhapes` (looks for, no preposition) with infinitives `letayel` and `lekhapes`.
@@ -17,6 +20,8 @@ Format: [Keep a Changelog](https://keepachangelog.com/en/1.1.0/).
 - Validator rule: in every part except Reading, sections go in the Hebrew alphabet of their icons; `compareHebrew` in `core/hebrew.js`.
 
 ### Changed
+- Plain spellings follow the Academy's full spelling (ktiv male) in about 45 entries and their forms and related words (colours, numbers, holidays, wardrobe, smikhut, letayel, haya…); nikud fixed in 17 (בִּדּוּק, סֻכָּר, שֻׁתָּף, כָּרִישׁ, מַטְעֵן, בֶּטַח…); meanings and notes corrected (הֶחָבֵר שֶׁלִּי, mi-/me-, prepositions, ha-, ox/bull, furtive patah). Hataf vowels are shown on alef; the separate "final ayin" row is gone. All stay `verified: false` until the teacher checks them again.
+- First-load limit temporarily 210 KB (exception E4, until 2027-03-10).
 - All 31 entries of Alphabet are marked `verified: true`, after the human review of 2026-11-23 (31 correct, 0 to fix).
 - Emoji are kept only in sections that a picture can stand for in full (Animals, Countries, Fruit and vegetables; colours use a swatch). Removed from the other 14 sections (116 entries); `data.test.mjs` keeps it that way.
 - The Love section has no emoji.

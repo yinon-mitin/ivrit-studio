@@ -1,0 +1,26 @@
+# Todo: the teacher's review of 2026-12-09
+
+Plan: approved 2026-12-10 (`~/.claude/plans/fancy-waddling-chipmunk-…md`). File: `ivrit-review-2026-12-09.json` (ok 11, fix 132, unmarked 932). She went through all 41 sections and marked mostly problems; the unmarked entries were seen but are not confirmed.
+
+## Done
+- [x] C1 `formsPlain` (+ `related[].plain` in the contract), search finds both
+- [x] C2 related words on the review card show EN · RU
+- [x] C3 marks remember the entry's fingerprint; changed entries come back as "check again" with the old comment; export version 2
+- [x] C4 "Mark the remaining N correct" at the end of a section (only on the end screen, not in the list: she should have stepped through the section first)
+- [x] C5 a second press keeps a comment (moves on); "Remove mark"; hint for an empty comment
+- [x] C6 `scripts/review-verify.mjs` (dry run by default)
+- [x] D1–D4 content (1075 → 1082 entries; `plain` 98 → 140; 54 forms with `formsPlain`)
+
+## Expected on her device after deploy
+11 correct · 0 to fix · 131 to check again · 940 not checked (1082).
+
+## Open: ask the teacher
+- [ ] Empty comments: what is wrong in `nikud.kubutz` (בֻּ), `countries.austria`, `family.tinok`, `kitchen.kelim`?
+- [ ] `tree.shaked` says "see my comment about זית", but `tree.zayit` has no mark (the comment was lost by a second press, fixed by C5). What was it?
+- [ ] Hataf vowels: she wrote "omit"; they are now shown on alef with "only under alef, he, het, ayin". Keep or remove?
+- [ ] `family.arus`, `family.dod`, `family.nekhed`, `family.yeled`, `animals.aryeh`: her comments only name the related word and its meaning (the card did not show it, C2). Nothing else to change?
+
+## Next
+- [ ] Deploy (`git push`, owner), then she re-checks: "check again" entries, then each section with "Mark the remaining N correct", and exports.
+- [ ] `node scripts/review-verify.mjs <new file>`, then with `--write` after the owner's go-ahead (verified: true).
+- [ ] Close E3 when pushed; close E4 by taking the contents page off the full data load (section summary in `index.json`), test back to 200 KB, by 2027-03-10.

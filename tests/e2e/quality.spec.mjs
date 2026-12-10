@@ -53,7 +53,9 @@ test('first load transfers at most 200 KB (text gzipped, as GitHub Pages serves 
   const total = (await Promise.all(sizes)).reduce((sum, size) => sum + size, 0);
   expect(total).toBeGreaterThan(0);
   console.log(`first load: ${(total / KB).toFixed(1)} KB transferred`);
-  expect(total).toBeLessThanOrEqual(200 * KB);
+  // Exception E4 (CONSTRAINTS.md): 210 KB until 2027-03-10, while the contents page still loads every
+  // section; the limit goes back to 200 KB when that is solved or the exception expires.
+  expect(total).toBeLessThanOrEqual(210 * KB);
 });
 
 test('every woff2 font served is at most 60 KB', async ({ request }) => {

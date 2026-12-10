@@ -8,6 +8,15 @@ const sections = readParts().flatMap((part) => part.sections);
 const first = sections[0];
 const card = (page) => page.locator('#content .review-card');
 
+// These tests check the review flow on data with nothing verified yet; how entries verified in the
+// data are shown is in review-verified.spec.mjs.
+test.beforeEach(async ({ page }) => {
+  await page.route('**/data/sections/*.json', (route) => {
+    const section = sections.find((s) => route.request().url().endsWith(`/${s.id}.json`));
+    return route.fulfill({ json: { ...section, items: section.items.map((item) => ({ ...item, verified: false })) } });
+  });
+});
+
 test('the list shows every section with its size and progress, and no link to it is in the public header', async ({ page }) => {
   await open(page, '#/review');
   await expect(page.locator('#content [data-screen="review"] a[data-section]')).toHaveCount(sections.length);

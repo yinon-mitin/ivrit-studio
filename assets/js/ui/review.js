@@ -94,14 +94,18 @@ function renderRound(sections, { lang, getState, save, refill }) {
     }
     refill(message);
   });
-  const actions = el('div', 'review-actions');
-  actions.append(button(t('reviewImport', lang), () => input.click()), input);
+  // What is new or changed comes first: the main way in once most entries are checked.
+  const todo = el('div', 'review-todo');
   const queue = entriesToCheck(sections, getState()).length;
   if (queue > 0) {
     const link = el('a', 'control review-queue', t('reviewQueue', lang, { n: queue }));
     link.href = `#/review/${REVIEW_QUEUE}`;
-    actions.append(link);
+    todo.append(link);
+  } else {
+    todo.append(el('p', 'review-all-checked', t('reviewAllChecked', lang)));
   }
+  const actions = el('div', 'review-actions');
+  actions.append(button(t('reviewImport', lang), () => input.click()), input);
   const seen = seenUnmarked(sections, getState()).length;
   if (seen > 0) {
     actions.append(button(t('reviewConfirmSeen', lang, { n: seen }), () => {
@@ -109,7 +113,7 @@ function renderRound(sections, { lang, getState, save, refill }) {
       refill(t('reviewMarkedOk', lang));
     }, 'control review-confirm-seen'));
   }
-  round.append(actions, status);
+  round.append(todo, actions, status);
   return { round, status };
 }
 
@@ -139,6 +143,7 @@ function fillList(sections, { lang, getState, save, exportMarks, refill }) {
     const link = el('a', 'review-section');
     link.href = `#/review/${section.id}`;
     link.dataset.section = section.id;
+    if (progress.left + progress.changed === 0) link.dataset.done = '';
     const bar = el('span', 'review-bar');
     bar.setAttribute('aria-hidden', 'true');
     bar.style.setProperty('--ok', `${(progress.ok / progress.total) * 100}%`);
@@ -296,6 +301,7 @@ function renderCards(section, sections, { lang, getState, save, exportMarks, sec
     fix.setAttribute('aria-pressed', String(state === 'fix'));
     verdicts.append(ok, fix);
     card.append(where);
+    if (state === 'verified') card.append(el('p', 'review-verified', `✓ ${t('reviewVerified', lang)}`));
     if (state === 'changed') {
       const changed = el('div', 'review-changed');
       changed.append(el('p', '', t('reviewChanged', lang)));
@@ -339,7 +345,7 @@ function renderCards(section, sections, { lang, getState, save, exportMarks, sec
     }, 'control review-clear'));
     card.append(nav);
     body.replaceChildren(card);
-    const said = { ok: 'reviewMarkedOk', fix: 'reviewMarkedFix', changed: 'reviewChanged', none: 'reviewUnmarked' };
+    const said = { ok: 'reviewMarkedOk', fix: 'reviewMarkedFix', changed: 'reviewChanged', none: 'reviewUnmarked', verified: 'reviewVerified' };
     status.textContent = t(said[state], lang);
   }
 

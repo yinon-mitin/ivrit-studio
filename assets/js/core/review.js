@@ -5,7 +5,7 @@ export const REVIEW_VERDICTS = ['ok', 'fix'];
 
 /** @typedef {{ verdict: 'ok' | 'fix', comment: string, at: number, fp?: string }} Mark fp: the entry as it was marked */
 /** @typedef {{ version: 1, marks: Record<string, Mark>, seen: string[] }} ReviewState seen: entries whose card was shown */
-/** @typedef {'none' | 'ok' | 'fix' | 'changed'} MarkStatus */
+/** @typedef {'none' | 'verified' | 'ok' | 'fix' | 'changed'} MarkStatus */
 
 /** @returns {ReviewState} */
 export const defaultReviewState = () => ({ version: 1, marks: {}, seen: [] });
@@ -69,15 +69,16 @@ export function entryFingerprint(item) {
 }
 
 /**
- * Where an entry stands: unmarked, marked and unchanged since, or changed since it was marked (to
- * check again). A mark from before fingerprints counts as unchanged when it is "ok", and as changed
- * when it is "fix": the fixes of that first review are what the data was then changed for.
+ * Where an entry stands: unmarked ("verified" when the data says it is, else "none"), marked and
+ * unchanged since, or changed since it was marked (to check again). The teacher's own mark comes
+ * first. A mark from before fingerprints counts as unchanged when it is "ok", and as changed when it
+ * is "fix": the fixes of that first review are what the data was then changed for.
  * @param {Mark | undefined} mark
- * @param {{ he: string }} item
+ * @param {{ he: string, verified?: boolean }} item
  * @returns {MarkStatus}
  */
 export function markStatus(mark, item) {
-  if (!mark) return 'none';
+  if (!mark) return item.verified === true ? 'verified' : 'none';
   if (mark.fp === undefined) return mark.verdict === 'fix' ? 'changed' : 'ok';
   return mark.fp === entryFingerprint(item) ? mark.verdict : 'changed';
 }
@@ -147,15 +148,17 @@ export function entryLines(item) {
 }
 
 /**
- * @param {Array<{ id: string, he: string }>} items entries of one section
+ * How far a section is; an entry verified in the data counts as correct.
+ * @param {Array<{ id: string, he: string, verified?: boolean }>} items entries of one section
  * @param {ReviewState} state
  * @returns {{ total: number, ok: number, fix: number, changed: number, left: number }}
  */
 export function sectionProgress(items, state) {
   const counts = { total: items.length, ok: 0, fix: 0, changed: 0, left: 0 };
+  const key = { none: 'left', verified: 'ok' };
   for (const item of items) {
     const status = markStatus(state.marks[item.id], item);
-    counts[status === 'none' ? 'left' : status] += 1;
+    counts[key[status] ?? status] += 1;
   }
   return counts;
 }
@@ -178,15 +181,15 @@ export function nextUnmarked(items, state, from) {
 }
 
 /**
- * Marks every entry of a section that has no mark yet as correct, at once; fixes and entries changed
- * since they were marked keep their marks, since those need a look of their own.
+ * Marks every entry of a section that has no mark yet and is not verified as correct, at once; fixes
+ * and entries changed since they were marked keep their marks, since those need a look of their own.
  * @param {Array<{ id: string, he: string }>} items
  * @param {ReviewState} state
  * @param {number} now
  * @returns {ReviewState}
  */
 export function markRestOk(items, state, now) {
-  return items.reduce((next, item) => (next.marks[item.id] ? next : markEntry(next, item, 'ok', '', now)), state);
+  return items.reduce((next, item) => (markStatus(next.marks[item.id], item) === 'none' ? markEntry(next, item, 'ok', '', now) : next), state);
 }
 
 /**
@@ -259,21 +262,21 @@ export function entriesToCheck(sections, state) {
   return sections.flatMap((section) => section.items
     .filter((item) => {
       const status = markStatus(state.marks[item.id], item);
-      return status === 'changed' || (status === 'none' && !seen.has(item.id) && item.verified !== true);
+      return status === 'changed' || (status === 'none' && !seen.has(item.id));
     })
     .map((item) => ({ section, item })));
 }
 
 /**
- * Entries seen before (in an earlier round) that have no mark.
- * @template {{ id: string }} T
+ * Entries seen before (in an earlier round) that have no mark and are not verified.
+ * @template {{ id: string, he: string, verified?: boolean }} T
  * @param {Array<{ items: T[] }>} sections
  * @param {ReviewState} state
  * @returns {T[]}
  */
 export function seenUnmarked(sections, state) {
   const seen = new Set(state.seen ?? []);
-  return sections.flatMap((section) => section.items).filter((item) => seen.has(item.id) && !state.marks[item.id]);
+  return sections.flatMap((section) => section.items).filter((item) => seen.has(item.id) && markStatus(state.marks[item.id], item) === 'none');
 }
 
 /**

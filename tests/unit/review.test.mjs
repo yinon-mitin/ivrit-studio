@@ -329,6 +329,34 @@ describe('importReview', () => {
   });
 });
 
+describe('entries verified in the data', () => {
+  const v = (item) => ({ ...item, verified: true });
+
+  it('count as checked: status "verified", in the correct count, and never next to check', () => {
+    assert.equal(markStatus(undefined, v(a)), 'verified');
+    assert.deepEqual(sectionProgress([v(a), b, v(c), d], defaultReviewState()), { total: 4, ok: 2, fix: 0, changed: 0, left: 2 });
+    assert.equal(nextUnmarked([v(a), b, v(c), d], defaultReviewState(), -1), 1);
+    assert.equal(nextUnmarked([v(a), b], markEntry(defaultReviewState(), b, 'ok', '', NOW), -1), -1);
+  });
+
+  it('still take the teacher\'s own mark first, and come back when changed since it', () => {
+    assert.equal(markStatus(markEntry(defaultReviewState(), a, 'fix', 'x', NOW).marks['s.a'], v({ ...a, he: 'ב' })), 'changed');
+    assert.equal(markStatus({ verdict: 'fix', comment: 'x', at: 1, fp: entryFingerprint(v(a)) }, v(a)), 'fix');
+  });
+
+  it('are left alone by "mark the remaining correct" and by "confirm what was seen"', () => {
+    const after = markRestOk([v(a), b], defaultReviewState(), NOW);
+    assert.deepEqual(Object.keys(after.marks), ['s.b']);
+    const seen = markSeen(markSeen(defaultReviewState(), 's.a'), 's.b');
+    assert.deepEqual(seenUnmarked([{ items: [v(a), b] }], seen).map((item) => item.id), ['s.b']);
+  });
+
+  it('a new entry, not verified and never marked, is in the queue; a verified one is not', () => {
+    const queue = entriesToCheck([{ id: 's', items: [v(a), v(b), c] }], defaultReviewState());
+    assert.deepEqual(queue.map(({ item }) => item.id), ['s.c']);
+  });
+});
+
 describe('exportFileName', () => {
   it('names the file by the day', () => {
     assert.equal(exportFileName(NOW), 'ivrit-review-2026-11-24.json');

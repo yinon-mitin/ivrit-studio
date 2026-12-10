@@ -15,6 +15,9 @@ Plan: approved 2026-12-10 (`~/.claude/plans/fancy-waddling-chipmunk-…md`). Fil
 - [x] `seen` in the review state and export; "Load a report"; queue `#/review/todo` (changed + new); "Mark the entries seen last time without a mark as correct"
 - [x] `~/Downloads/ivrit-review-round-1-for-import.json`: her round-1 marks plus the 1043 entries that existed then (without Alphabet). After loading it: 11 correct · 131 to check again · queue 139 (131 changed + 8 new) · 901 seen without a mark.
 
+## Verified from round 1 (2026-12-10)
+- [x] Owner's decision: "Next" in round 1 counts as correct. 908 entries set `verified: true` (11 correct + 897 passed unchanged); 939 of 1082 verified. Left for round 2: 131 fixes, 4 changed without a mark (arukhat-tzohorayim, ha-kol-beyakhad, kama-ha-kol, kulam), 8 new.
+
 ## Expected on her device after deploy
 11 correct · 0 to fix · 131 to check again · 940 not checked (1082).
 

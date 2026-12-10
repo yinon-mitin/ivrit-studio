@@ -31,6 +31,30 @@ function validateEntry(item, sectionId) {
   }
   if (isText(item.he) && !isHebrew(item.he)) errors.push(`${at}: he has no Hebrew letter`);
   if (item.swatch !== undefined && !SWATCH.test(item.swatch)) errors.push(`${at}: swatch must be #rgb or #rrggbb`);
+  if (item.plain !== undefined && !isHebrewText(item.plain)) errors.push(`${at}: plain has no Hebrew letter`);
+  if (Array.isArray(item.related) && item.related.some((word) => isObject(word) && word.plain !== undefined && !isHebrewText(word.plain))) {
+    errors.push(`${at}: related plain has no Hebrew letter`);
+  }
+  if (item.formsPlain !== undefined) errors.push(...validateFormsPlain(item, at));
+  return errors;
+}
+
+const isHebrewText = (value) => isText(value) && isHebrew(value);
+
+/**
+ * The plain spellings of an entry's forms: only for forms it has, each with Hebrew.
+ * @param {any} item
+ * @param {string} at
+ * @returns {string[]}
+ */
+function validateFormsPlain(item, at) {
+  if (!isObject(item.formsPlain)) return [`${at}: formsPlain must be an object`];
+  const forms = isObject(item.forms) ? item.forms : {};
+  const errors = [];
+  for (const [key, plain] of Object.entries(item.formsPlain)) {
+    if (!isText(forms[key])) errors.push(`${at}: formsPlain.${key} has no form`);
+    else if (!isHebrewText(plain)) errors.push(`${at}: formsPlain.${key} has no Hebrew letter`);
+  }
   return errors;
 }
 

@@ -64,6 +64,13 @@ export const STRINGS = {
   reviewMarkedFix: { en: 'Marked: needs a fix', ru: 'Отмечено: нужна правка' },
   reviewUnmarked: { en: 'Not checked yet', ru: 'Ещё не проверено' },
   reviewDone: { en: 'Every entry of this section is checked.', ru: 'Все записи этого раздела проверены.' },
+  reviewChangedCount: { en: '{changed} to check again', ru: 'проверить снова: {changed}' },
+  reviewChanged: { en: 'Changed since your mark: please check it again.', ru: 'Изменено после вашей отметки: проверьте снова.' },
+  reviewYourComment: { en: 'Your comment: {comment}', ru: 'Ваш комментарий: {comment}' },
+  reviewCommentHint: { en: 'Write what is wrong: a fix without a comment is hard to find.', ru: 'Напишите, что не так: правку без комментария трудно найти.' },
+  reviewClear: { en: 'Remove mark', ru: 'Снять отметку' },
+  reviewMarkRest: { en: 'Mark the remaining {n} correct', ru: 'Отметить оставшиеся ({n}) как верные' },
+  reviewSectionEnd: { en: 'End of the section: {n} not checked yet.', ru: 'Конец раздела: не проверено записей: {n}.' },
   loadError: { en: 'Could not load: {detail}', ru: 'Не удалось загрузить: {detail}' },
 };
 

@@ -60,6 +60,7 @@ These rows have their tool wired but nothing to run yet. The task that creates t
 
 | ID | Rule | Path | Reason | Owner | Expires |
 |----|------|------|--------|-------|---------|
+| E3 | Floor: no assertion removed | `tests/unit/review.test.mjs` (4 assertions), `tests/e2e/review.spec.mjs` (1 assertion) | The teacher's review of 2026-12-09 (plan approved by the owner on 2026-12-10): the export becomes version 2 (`version: 1` → `2`, twice), a comment stays when a fix is switched to correct (`''` → the comment), and progress counts entries changed since their mark (`changed` added to two expected objects). Edited, not removed; the guard reads any edited assertion as a removed one. | @yinon-mitin (approved in conversation, 2026-12-10) | 2027-03-01, or when this work is pushed |
 
 New rows need the owner's approval in the conversation and an expiry ≤ 90 days.
 

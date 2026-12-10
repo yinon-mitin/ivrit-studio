@@ -8,7 +8,8 @@ const entry = (slug, extra) => ({ id: `fixture.${slug}`, translit: slug, ru: slu
 const SECTION = {
   id: 'fixture', title: { en: 'Fixture', ru: 'Проба' }, view: 'list',
   items: [
-    entry('red', { he: 'אָדֹם', en: 'red', swatch: '#d32f2f', forms: { ms: 'אָדֹם', fs: 'אֲדֻמָּה', mp: 'אֲדֻמִּים', fp: 'אֲדֻמּוֹת' } }),
+    entry('red', { he: 'אָדֹם', en: 'red', swatch: '#d32f2f', forms: { ms: 'אָדֹם', fs: 'אֲדֻמָּה', mp: 'אֲדֻמִּים', fp: 'אֲדֻמּוֹת' },
+      formsPlain: { ms: 'אדום', fs: 'אדומה', mp: 'אדומים', fp: 'אדומות' } }),
     entry('white', { he: 'לָבָן', en: 'white', swatch: '#fff' }),
     entry('three', { he: 'שָׁלוֹשׁ', en: '3 — three', forms: { ms: 'שְׁלוֹשָׁה', fs: 'שָׁלוֹשׁ' } }),
   ],
@@ -38,6 +39,14 @@ test('forms with only masculine and feminine show one column, no column header a
   await expect(three.locator('tbody td')).toHaveText(['שְׁלוֹשָׁה', 'שָׁלוֹשׁ']);
   await expect(three).not.toContainText('—');
   await expect(page.locator('[data-entry="fixture.red"] .entry-forms thead th')).toHaveText(['Singular', 'Plural']);
+});
+
+test('without nikud the forms table shows the plain spelling of each form, or the stripped form when it has none', async ({ page }) => {
+  await page.addInitScript(() => localStorage.setItem('ivrit-studio:settings', JSON.stringify({ nikud: false })));
+  await open(page, '#/test');
+  // Rows masculine then feminine, columns singular then plural.
+  await expect(page.locator('[data-entry="fixture.red"] .entry-forms tbody td')).toHaveText(['אדום', 'אדומים', 'אדומה', 'אדומות']);
+  await expect(page.locator('[data-entry="fixture.three"] .entry-forms tbody td')).toHaveText(['שלושה', 'שלוש']);
 });
 
 test('no horizontal overflow and axe clean in both themes', async ({ page }) => {

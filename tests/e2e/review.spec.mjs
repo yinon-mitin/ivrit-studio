@@ -76,10 +76,80 @@ test('finishing a section says so, offers the next one, and Export downloads the
   const file = await download;
   expect(file.suggestedFilename()).toMatch(/^ivrit-review-\d{4}-\d{2}-\d{2}\.json$/);
   const data = JSON.parse(readFileSync(await file.path(), 'utf8'));
-  expect(data).toMatchObject({ app: 'ivrit-studio', kind: 'review', version: 1 });
+  expect(data).toMatchObject({ app: 'ivrit-studio', kind: 'review', version: 2 });
   expect(data.marks).toHaveLength(small.items.length);
   expect(data.marks.at(-1)).toMatchObject({ id: small.items.at(-1).id, verdict: 'fix', comment: 'check the vowel' });
   expect(data.summary).toMatchObject({ fix: 1, ok: small.items.length - 1 });
+});
+
+test('a related word on the card shows its meaning in both languages', async ({ page }) => {
+  const family = sections.find((s) => s.id === 'family');
+  const at = family.items.findIndex((item) => item.related?.some((word) => word.en && word.ru));
+  const word = family.items[at].related.find((w) => w.en && w.ru);
+  await open(page, `#/review/${family.id}`);
+  for (let i = 0; i < at; i += 1) await page.keyboard.press('ArrowRight');
+  const line = card(page).locator('.review-line[data-kind="related"]').filter({ hasText: word.ru }).first();
+  await expect(line).toContainText(word.en);
+});
+
+test('pressing "Needs a fix" again keeps the comment and moves on; "Remove mark" takes the mark away', async ({ page }) => {
+  await open(page, `#/review/${first.id}`);
+  await page.keyboard.press('2');
+  await page.keyboard.type('the vowel');
+  await page.getByRole('button', { name: 'Needs a fix' }).click();
+  await expect(page.locator('[data-position]')).toHaveText(`2 of ${first.items.length}`);
+  await page.keyboard.press('ArrowLeft');
+  await expect(page.getByLabel('What to fix')).toHaveValue('the vowel');
+  await page.getByRole('button', { name: 'Correct' }).click();
+  let marks = await page.evaluate((key) => JSON.parse(localStorage.getItem(key)).marks, KEY);
+  expect(marks[first.items[0].id]).toMatchObject({ verdict: 'ok', comment: 'the vowel' });
+  await page.keyboard.press('ArrowLeft');
+  await page.getByRole('button', { name: 'Remove mark' }).click();
+  await expect(card(page)).toHaveAttribute('data-verdict', 'none');
+  marks = await page.evaluate((key) => JSON.parse(localStorage.getItem(key)).marks, KEY);
+  expect(marks[first.items[0].id]).toBeUndefined();
+});
+
+test('a fix with an empty comment asks for one, without stopping the teacher', async ({ page }) => {
+  await open(page, `#/review/${first.id}`);
+  await page.keyboard.press('2');
+  await expect(card(page).locator('.review-hint')).toBeVisible();
+  await page.keyboard.type('x');
+  await expect(card(page).locator('.review-hint')).toBeHidden();
+});
+
+test('a fix from before the entry was changed comes back to be checked again, with the old comment', async ({ page }) => {
+  const item = first.items[2];
+  await page.addInitScript(([key, id]) => localStorage.setItem(key, JSON.stringify({ version: 1, marks: { [id]: { verdict: 'fix', comment: 'omit', at: 1 } } })), [KEY, item.id]);
+  await open(page, '#/review');
+  await expect(page.locator(`a[data-section="${first.id}"]`)).toContainText('1 to check again');
+  await page.locator(`a[data-section="${first.id}"]`).click();
+  await expect(page.locator('[data-position]')).toHaveText(`1 of ${first.items.length}`);
+  for (let i = 0; i < 2; i += 1) await page.keyboard.press('ArrowRight');
+  await expect(card(page)).toHaveAttribute('data-verdict', 'changed');
+  await expect(card(page)).toContainText('Changed since your mark');
+  await expect(card(page)).toContainText('omit');
+  await expectNoHorizontalOverflow(page);
+  await expectNoSeriousAxe(page);
+  await page.keyboard.press('1');
+  const marks = await page.evaluate((key) => JSON.parse(localStorage.getItem(key)).marks, KEY);
+  expect(marks[item.id]).toMatchObject({ verdict: 'ok' });
+  expect(marks[item.id].fp).toMatch(/^[0-9a-f]{8}$/);
+});
+
+test('at the end of a section the rest can be marked correct at once, without touching a fix', async ({ page }) => {
+  const small = sections.find((s) => s.items.length <= 9 && s.items.length >= 3);
+  await open(page, `#/review/${small.id}`);
+  await page.keyboard.press('2');
+  await page.keyboard.type('x');
+  await page.getByRole('button', { name: 'Next' }).click();
+  for (let i = 1; i < small.items.length; i += 1) await page.keyboard.press('ArrowRight');
+  const rest = page.getByRole('button', { name: `Mark the remaining ${small.items.length - 1} correct` });
+  await expectNoSeriousAxe(page);
+  await rest.click();
+  await expect(rest).toHaveCount(0);
+  await expect(page.locator('.review-done')).toContainText('Every entry of this section is checked.');
+  await expect(page.locator('.review-done')).toContainText(`${small.items.length - 1} correct · 1 to fix · 0 left`);
 });
 
 test('the cards in Russian speak Russian', async ({ page }) => {

@@ -32,9 +32,10 @@ export function renderNote(text, lang) {
 /**
  * @param {{ ms?: string, fs?: string, mp?: string, fp?: string }} forms
  * @param {{ nikud: boolean, lang: 'en' | 'ru' }} options
+ * @param {Record<string, string>} [plain] the spelling without nikud of forms whose stripped form is not it
  * @returns {HTMLElement}
  */
-export function renderForms(forms, { nikud, lang }) {
+export function renderForms(forms, { nikud, lang }, plain = {}) {
   const table = el('table', 'entry-forms');
   table.dir = 'rtl';
   const head = el('tr', '');
@@ -58,7 +59,7 @@ export function renderForms(forms, { nikud, lang }) {
     const cells = { 1: single, 2: plural };
     for (const [, index] of columns) {
       const form = forms[cells[index]];
-      row.append(hebrew('td', '', form ? displayHe({ he: form }, nikud) : '—'));
+      row.append(hebrew('td', '', form ? displayHe({ he: form, plain: plain[cells[index]] }, nikud) : '—'));
     }
     body.append(row);
   }
@@ -97,7 +98,7 @@ export function renderRelated(item, nikud, lang) {
 
 /**
  * @param {Array<{ id: string, he: string, plain?: string, translit: string, en: string, ru: string, emoji?: string, swatch?: string,
- *   note?: { en: string, ru: string }, forms?: Record<string, string>,
+ *   note?: { en: string, ru: string }, forms?: Record<string, string>, formsPlain?: Record<string, string>,
  *   related?: Array<{ he: string, plain?: string, en?: string, ru?: string }> }>} items
  * @param {{ nikud: boolean, lang: 'en' | 'ru', hide?: boolean }} options hide: reading and meaning start hidden
  * @returns {HTMLElement}
@@ -141,7 +142,7 @@ export function renderList(items, options) {
 
     const related = renderRelated(item, nikud, lang);
     if (related) entry.append(related);
-    if (item.forms) entry.append(renderForms(item.forms, options));
+    if (item.forms) entry.append(renderForms(item.forms, options, item.formsPlain));
     if (item.note) entry.append(renderNote(item.note[lang], lang));
     list.append(entry);
   }

@@ -67,6 +67,13 @@ describe('matchesEntry', () => {
     assert.equal(matchesEntry(france, normalize('צרפתית')), true);
   });
 
+  it('finds the plain spelling of a related word and of a form', () => {
+    const mita = { id: 'home.mita', he: 'מִטָּה', plain: 'מיטה', translit: 'Mita', en: 'bed', ru: 'кровать', related: [{ he: 'מִטּוֹת', plain: 'מיטות' }] };
+    assert.equal(matchesEntry(mita, normalize('מיטות')), true);
+    const red = { id: 'colors.red', he: 'אָדֹם', plain: 'אדום', translit: 'Adom', en: 'red', ru: 'красный', forms: { fs: 'אֲדֻמָּה' }, formsPlain: { fs: 'אדומה' } };
+    assert.equal(matchesEntry(red, normalize('אדומה')), true);
+  });
+
   it('finds the transliteration and both translations, case-insensitively, as a substring', () => {
     assert.equal(matchesEntry(france, normalize('tsar')), true);
     assert.equal(matchesEntry(france, normalize('FRA')), true);

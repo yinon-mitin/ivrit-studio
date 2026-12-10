@@ -5,7 +5,7 @@
 import { loadSection } from '../loader.js';
 import { t, localized, countEntries } from '../core/i18n.js';
 import {
-  parseReviewState, setMark, clearMark, entryLines, sectionProgress, nextUnmarked, buildExport, exportFileName,
+  parseReviewState, markEntry, clearMark, markStatus, entryLines, sectionProgress, nextUnmarked, markRestOk, buildExport, exportFileName,
 } from '../core/review.js';
 import { readItem, writeItem } from '../storage.js';
 import { el, hebrew, downloadFile } from '../views/dom.js';
@@ -56,11 +56,17 @@ function button(label, onClick, className = 'control') {
   return node;
 }
 
+/** "3 correct · 1 to fix · 5 left", with "· 2 to check again" when some entries changed since their mark. */
+function countsText(progress, lang) {
+  const counts = t('reviewSectionCounts', lang, { ok: progress.ok, fix: progress.fix, left: progress.left });
+  return progress.changed > 0 ? `${counts} · ${t('reviewChangedCount', lang, { changed: progress.changed })}` : counts;
+}
+
 /** The list of sections: how far each is, and the export. */
 function renderList(sections, { lang, getState, exportMarks }) {
   const screen = el('section', 'review');
   screen.dataset.screen = 'review';
-  const totals = { total: 0, ok: 0, fix: 0, left: 0 };
+  const totals = { total: 0, ok: 0, fix: 0, changed: 0, left: 0 };
   const list = el('ol', 'review-sections');
   for (const section of sections) {
     const progress = sectionProgress(section.items, getState());
@@ -75,7 +81,7 @@ function renderList(sections, { lang, getState, exportMarks }) {
     link.append(
       el('span', 'review-section-title', localized(section.title, lang)),
       el('span', 'review-section-size', countEntries(progress.total, lang)),
-      el('span', 'review-section-counts', t('reviewSectionCounts', lang, { ok: progress.ok, fix: progress.fix, left: progress.left })),
+      el('span', 'review-section-counts', countsText(progress, lang)),
       bar,
     );
     const item = el('li', '');
@@ -83,7 +89,8 @@ function renderList(sections, { lang, getState, exportMarks }) {
     list.append(item);
   }
   const done = totals.ok + totals.fix;
-  const summary = el('p', 'review-totals', t('reviewTotals', lang, { done, total: totals.total, fix: totals.fix }));
+  const changed = totals.changed > 0 ? ` · ${t('reviewChangedCount', lang, { changed: totals.changed })}` : '';
+  const summary = el('p', 'review-totals', `${t('reviewTotals', lang, { done, total: totals.total, fix: totals.fix })}${changed}`);
   summary.dataset.totals = '';
   const head = el('div', 'review-head');
   head.append(el('h2', 'review-title', t('reviewTitle', lang)), el('p', 'review-intro', t('reviewIntro', lang)), summary, button(t('reviewExport', lang), exportMarks, 'control review-export'));
@@ -91,13 +98,19 @@ function renderList(sections, { lang, getState, exportMarks }) {
   return screen;
 }
 
-/** One Hebrew spelling of the entry, with and without nikud. */
+/** One Hebrew spelling of the entry, with and without nikud; a related word with its meaning. */
 function renderLine(line, lang) {
   const row = el('div', 'review-line');
   row.dataset.kind = line.kind;
-  if (line.label) {
+  if (line.label || line.meaning) {
     const labels = { form: FORM_LABELS[line.label] && `${t(FORM_LABELS[line.label], lang)}${PLURAL_FORMS.has(line.label) ? ' ×' : ''}`, variant: line.label === 'f' ? t('tagFeminine', lang) : t('tagMasculine', lang), related: line.label };
-    row.append(el('span', 'review-line-label', labels[line.kind] ?? line.label));
+    const label = el('span', 'review-line-label', labels[line.kind] ?? line.label);
+    if (line.meaning) {
+      const ru = el('span', '', line.meaning.ru);
+      ru.lang = 'ru';
+      label.append(`${line.label ? ' · ' : ''}${line.meaning.en} · `, ru);
+    }
+    row.append(label);
   }
   const withNikud = el('div', 'review-cell');
   withNikud.append(el('span', 'review-cap', t('reviewWithNikud', lang)), hebrew('span', 'review-he', line.he));
@@ -125,13 +138,24 @@ function renderCards(section, sections, { lang, getState, save, exportMarks }) {
   head.append(back, el('h2', 'review-title', localized(section.title, lang)));
   screen.append(head, body, el('p', 'review-keys', t('reviewKeys', lang)), status);
 
-  /** Marks the current entry; the same verdict again takes the mark back. */
+  /**
+   * Marks the current entry. The same verdict again takes the mark back, unless it has a comment:
+   * then it only means "done here" and moves on, so a comment is never lost by a second press.
+   */
   function mark(verdict) {
     const item = items[index];
     const current = getState().marks[item.id];
-    save(current?.verdict === verdict ? clearMark(getState(), item.id) : setMark(getState(), item.id, verdict, current?.comment ?? '', Date.now()));
-    const after = getState().marks[item.id]?.verdict;
-    if (after === 'ok') go(index + 1);
+    if (markStatus(current, item) === verdict) {
+      if (current?.comment) {
+        go(index + 1);
+        return;
+      }
+      save(clearMark(getState(), item.id));
+      draw();
+      return;
+    }
+    save(markEntry(getState(), item, verdict, current?.comment ?? '', Date.now()));
+    if (verdict === 'ok') go(index + 1);
     else {
       draw();
       body.querySelector('textarea')?.focus();
@@ -146,9 +170,18 @@ function renderCards(section, sections, { lang, getState, save, exportMarks }) {
   function drawDone() {
     const progress = sectionProgress(items, getState());
     const next = sections[sections.indexOf(section) + 1];
+    const open = progress.left + progress.changed;
+    const message = open > 0 ? t('reviewSectionEnd', lang, { n: open }) : t('reviewDone', lang);
     const done = el('div', 'review-done');
-    done.append(el('p', '', t('reviewDone', lang)), el('p', 'review-section-counts', t('reviewSectionCounts', lang, { ok: progress.ok, fix: progress.fix, left: progress.left })));
+    done.append(el('p', '', message), el('p', 'review-section-counts', countsText(progress, lang)));
     const actions = el('div', 'review-actions');
+    if (progress.left > 0) {
+      actions.append(button(t('reviewMarkRest', lang, { n: progress.left }), () => {
+        save(markRestOk(items, getState(), Date.now()));
+        drawDone();
+        body.querySelector('button')?.focus();
+      }, 'control review-rest'));
+    }
     actions.append(button(t('reviewPrevious', lang), () => go(items.length - 1)));
     const all = el('a', 'control', t('reviewAllSections', lang));
     all.href = '#/review';
@@ -161,7 +194,7 @@ function renderCards(section, sections, { lang, getState, save, exportMarks }) {
     actions.append(button(t('reviewExport', lang), exportMarks));
     done.append(actions);
     body.replaceChildren(done);
-    status.textContent = t('reviewDone', lang);
+    status.textContent = message;
   }
 
   function draw() {
@@ -171,12 +204,13 @@ function renderCards(section, sections, { lang, getState, save, exportMarks }) {
     }
     const item = items[index];
     const current = getState().marks[item.id];
+    const state = markStatus(current, item);
     const card = el('article', 'review-card');
-    card.dataset.verdict = current?.verdict ?? 'none';
+    card.dataset.verdict = state;
     const progress = sectionProgress(items, getState());
     const position = el('p', 'review-position', t('reviewPosition', lang, { n: index + 1, total: items.length }));
     position.dataset.position = '';
-    const counts = el('span', 'review-section-counts', t('reviewSectionCounts', lang, { ok: progress.ok, fix: progress.fix, left: progress.left }));
+    const counts = el('span', 'review-section-counts', countsText(progress, lang));
     const where = el('div', 'review-where');
     where.append(position, counts);
 
@@ -187,20 +221,32 @@ function renderCards(section, sections, { lang, getState, save, exportMarks }) {
     meaning.append(el('span', 'review-translit', item.translit), ` · ${item.en} · `, el('span', '', item.ru));
     const verdicts = el('div', 'review-verdicts');
     const ok = button(t('reviewOk', lang), () => mark('ok'), 'control review-ok');
-    ok.setAttribute('aria-pressed', String(current?.verdict === 'ok'));
+    ok.setAttribute('aria-pressed', String(state === 'ok'));
     const fix = button(t('reviewFix', lang), () => mark('fix'), 'control review-fix');
-    fix.setAttribute('aria-pressed', String(current?.verdict === 'fix'));
+    fix.setAttribute('aria-pressed', String(state === 'fix'));
     verdicts.append(ok, fix);
-    card.append(where, lines, meaning);
+    card.append(where);
+    if (state === 'changed') {
+      const changed = el('div', 'review-changed');
+      changed.append(el('p', '', t('reviewChanged', lang)));
+      if (current.comment) changed.append(el('p', 'review-old-comment', t('reviewYourComment', lang, { comment: current.comment })));
+      card.append(changed);
+    }
+    card.append(lines, meaning);
     if (item.note) card.append(el('p', 'review-note', localized(item.note, lang)));
     card.append(verdicts);
-    if (current?.verdict === 'fix') {
+    if (state === 'fix') {
       const label = el('label', 'review-comment');
       label.append(el('span', '', t('reviewComment', lang)));
       const field = /** @type {HTMLTextAreaElement} */ (el('textarea', ''));
       field.rows = 3;
       field.value = current.comment;
-      field.addEventListener('input', () => save(setMark(getState(), item.id, 'fix', field.value, Date.now())));
+      const hint = el('p', 'review-hint', t('reviewCommentHint', lang));
+      hint.hidden = field.value.trim() !== '';
+      field.addEventListener('input', () => {
+        save(markEntry(getState(), item, 'fix', field.value, Date.now()));
+        hint.hidden = field.value.trim() !== '';
+      });
       // Ctrl+Enter: done with the comment, next entry.
       field.addEventListener('keydown', (event) => {
         if (event.key === 'Enter' && (event.ctrlKey || event.metaKey)) {
@@ -209,15 +255,22 @@ function renderCards(section, sections, { lang, getState, save, exportMarks }) {
         }
       });
       label.append(field);
-      card.append(label);
+      card.append(label, hint);
+    } else if (state === 'ok' && current.comment) {
+      card.append(el('p', 'review-old-comment', t('reviewYourComment', lang, { comment: current.comment })));
     }
     const nav = el('div', 'review-actions');
     const previous = button(t('reviewPrevious', lang), () => go(index - 1));
     previous.disabled = index === 0;
     nav.append(previous, button(t('reviewNext', lang), () => go(index + 1)));
+    if (current) nav.append(button(t('reviewClear', lang), () => {
+      save(clearMark(getState(), item.id));
+      draw();
+    }, 'control review-clear'));
     card.append(nav);
     body.replaceChildren(card);
-    status.textContent = current ? t(current.verdict === 'ok' ? 'reviewMarkedOk' : 'reviewMarkedFix', lang) : t('reviewUnmarked', lang);
+    const said = { ok: 'reviewMarkedOk', fix: 'reviewMarkedFix', changed: 'reviewChanged', none: 'reviewUnmarked' };
+    status.textContent = t(said[state], lang);
   }
 
   /** 1 / 2 mark; ← / → move to the previous / next entry (the buttons sit in that order, left to right). */

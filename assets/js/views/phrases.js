@@ -61,7 +61,7 @@ export function renderPhrases(items, options) {
     for (const form of item.variants ?? [item]) phrase.append(renderRow(form, options));
     const related = renderRelated(item, nikud, lang);
     if (related) phrase.append(related);
-    if (item.forms) phrase.append(renderForms(item.forms, options));
+    if (item.forms) phrase.append(renderForms(item.forms, options, item.formsPlain));
     if (item.note) phrase.append(renderNote(item.note[lang], lang));
     list.append(phrase);
   }

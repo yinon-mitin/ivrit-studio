@@ -2,10 +2,13 @@ import { describe, it } from 'node:test';
 import assert from 'node:assert/strict';
 import {
   defaultReviewState, parseReviewState, setMark, clearMark, entryLines, sectionProgress, nextUnmarked, buildExport, exportFileName,
+  entryFingerprint, markStatus, markEntry, markRestOk, verifiableIds,
 } from '../../assets/js/core/review.js';
 
 const NOW = Date.UTC(2026, 10, 24, 9, 30);
-const items = [{ id: 's.a' }, { id: 's.b' }, { id: 's.c' }, { id: 's.d' }];
+const entry = (id, extra = {}) => ({ id, he: 'א', translit: id, en: id, ru: id, ...extra });
+const items = [entry('s.a'), entry('s.b'), entry('s.c'), entry('s.d')];
+const [a, b, c, d] = items;
 
 describe('parseReviewState', () => {
   it('starts empty when nothing is stored or the value is broken', () => {
@@ -34,6 +37,17 @@ describe('parseReviewState', () => {
   });
 });
 
+describe('parseReviewState with fingerprints', () => {
+  it('keeps a fingerprint that is a string and drops one that is not', () => {
+    const state = parseReviewState(JSON.stringify({ marks: {
+      'a.fp': { verdict: 'ok', comment: '', at: 8, fp: 'abc' },
+      'a.bad-fp': { verdict: 'ok', comment: '', at: 9, fp: 7 },
+    } }));
+    assert.deepEqual(state.marks['a.fp'], { verdict: 'ok', comment: '', at: 8, fp: 'abc' });
+    assert.deepEqual(state.marks['a.bad-fp'], { verdict: 'ok', comment: '', at: 9 });
+  });
+});
+
 describe('setMark and clearMark', () => {
   it('records a verdict with the time, without changing the old state', () => {
     const before = defaultReviewState();
@@ -42,9 +56,9 @@ describe('setMark and clearMark', () => {
     assert.deepEqual(before.marks, {});
   });
 
-  it('keeps a trimmed comment for a fix and drops the comment of an ok', () => {
+  it('keeps a trimmed comment for either verdict, so switching a fix to correct loses nothing', () => {
     assert.equal(setMark(defaultReviewState(), 's.a', 'fix', '  kamats, not patakh  ', NOW).marks['s.a'].comment, 'kamats, not patakh');
-    assert.equal(setMark(defaultReviewState(), 's.a', 'ok', 'left over', NOW).marks['s.a'].comment, '');
+    assert.equal(setMark(defaultReviewState(), 's.a', 'ok', ' also: X ', NOW).marks['s.a'].comment, 'also: X');
   });
 
   it('replaces an earlier verdict', () => {
@@ -59,6 +73,42 @@ describe('setMark and clearMark', () => {
   it('clears a mark', () => {
     const state = setMark(defaultReviewState(), 's.a', 'ok', '', NOW);
     assert.deepEqual(clearMark(state, 's.a').marks, {});
+  });
+
+  it('marks an entry with the fingerprint of what was checked', () => {
+    assert.deepEqual(markEntry(defaultReviewState(), a, 'ok', '', NOW).marks['s.a'], { verdict: 'ok', comment: '', at: NOW, fp: entryFingerprint(a) });
+  });
+});
+
+describe('entryFingerprint', () => {
+  it('is the same for the same content and changes with anything the teacher sees', () => {
+    const base = entry('s.a', { he: 'מִטָּה', related: [{ he: 'מִטּוֹת', translit: 'Mitot' }] });
+    assert.equal(entryFingerprint(base), entryFingerprint({ ...base }));
+    assert.match(entryFingerprint(base), /^[0-9a-f]{8}$/);
+    for (const change of [{ he: 'מִיטָּה' }, { plain: 'מיטה' }, { translit: 'x' }, { en: 'x' }, { ru: 'x' }, { note: { en: 'x', ru: 'x' } },
+      { forms: { ms: 'א' } }, { formsPlain: { ms: 'א' } }, { related: [] }, { variants: [{ gender: 'm', he: 'א' }] }]) {
+      assert.notEqual(entryFingerprint({ ...base, ...change }), entryFingerprint(base), JSON.stringify(change));
+    }
+  });
+
+  it('ignores what is not the entry itself: its group, emoji, swatch and verified flag', () => {
+    assert.equal(entryFingerprint({ ...a, group: 'g', emoji: '🐝', swatch: '#fff', verified: true }), entryFingerprint(a));
+  });
+});
+
+describe('markStatus', () => {
+  it('gives the verdict while the entry is as it was marked, and "changed" once it is not', () => {
+    const state = markEntry(markEntry(defaultReviewState(), a, 'ok', '', NOW), b, 'fix', 'x', NOW);
+    assert.equal(markStatus(state.marks['s.a'], a), 'ok');
+    assert.equal(markStatus(state.marks['s.b'], b), 'fix');
+    assert.equal(markStatus(state.marks['s.a'], { ...a, he: 'ב' }), 'changed');
+    assert.equal(markStatus(state.marks['s.b'], { ...b, en: 'other' }), 'changed');
+    assert.equal(markStatus(undefined, a), 'none');
+  });
+
+  it('takes a mark from before fingerprints: a fix was answered by a change, an ok stays ok', () => {
+    assert.equal(markStatus({ verdict: 'fix', comment: 'x', at: 1 }, a), 'changed');
+    assert.equal(markStatus({ verdict: 'ok', comment: '', at: 1 }, a), 'ok');
   });
 });
 
@@ -85,15 +135,30 @@ describe('entryLines', () => {
   it('uses the plain spelling of a related word or form when it has one', () => {
     const lines = entryLines({ he: 'א', related: [{ he: 'שָׁלוֹם', plain: 'שלום', translit: 'Shalom' }] });
     assert.equal(lines[1].plain, 'שלום');
+    const forms = entryLines({ he: 'אָדֹם', forms: { ms: 'אָדֹם', fs: 'אֲדֻמָּה' }, formsPlain: { fs: 'אדומה' } });
+    assert.equal(forms[1].plain, 'אדומה');
+  });
+
+  it('gives a related word its meaning in both languages, when it has one', () => {
+    const lines = entryLines({ he: 'בַּעַל', related: [{ he: 'אִשָּׁה', translit: 'Isha', en: 'wife', ru: 'жена' }, { he: 'א', translit: 'A' }] });
+    assert.deepEqual(lines[1].meaning, { en: 'wife', ru: 'жена' });
+    assert.equal(lines[2].meaning, undefined);
   });
 });
 
 describe('sectionProgress', () => {
   it('counts ok, fix and what is left', () => {
-    let state = setMark(defaultReviewState(), 's.a', 'ok', '', NOW);
-    state = setMark(state, 's.b', 'fix', 'x', NOW);
-    state = setMark(state, 'other.z', 'ok', '', NOW);
-    assert.deepEqual(sectionProgress(items, state), { total: 4, ok: 1, fix: 1, left: 2 });
+    let state = markEntry(defaultReviewState(), a, 'ok', '', NOW);
+    state = markEntry(state, b, 'fix', 'x', NOW);
+    state = markEntry(state, entry('other.z'), 'ok', '', NOW);
+    assert.deepEqual(sectionProgress(items, state), { total: 4, ok: 1, fix: 1, changed: 0, left: 2 });
+  });
+
+  it('counts an entry changed since its mark as changed, not as its verdict', () => {
+    let state = markEntry(defaultReviewState(), a, 'ok', '', NOW);
+    state = markEntry(state, b, 'fix', 'x', NOW);
+    state = markEntry(state, c, 'ok', '', NOW);
+    assert.deepEqual(sectionProgress([a, b, { ...c, he: 'ג' }, d], state), { total: 4, ok: 1, fix: 1, changed: 1, left: 1 });
   });
 });
 
@@ -115,6 +180,23 @@ describe('nextUnmarked', () => {
   it('is -1 when everything is marked', () => {
     assert.equal(nextUnmarked(items, marked('s.a', 's.b', 's.c', 's.d'), 0), -1);
   });
+
+  it('stops at an entry changed since its mark', () => {
+    const state = [b, c].reduce((next, item) => markEntry(next, item, 'ok', '', NOW), defaultReviewState());
+    assert.equal(nextUnmarked([a, b, { ...c, he: 'ג' }, d], state, 0), 2);
+  });
+});
+
+describe('markRestOk', () => {
+  it('marks every unmarked entry correct and leaves fixes and changed entries alone', () => {
+    let state = markEntry(defaultReviewState(), a, 'fix', 'x', NOW);
+    state = markEntry(state, b, 'ok', '', NOW);
+    const now = [a, { ...b, he: 'ב' }, c, d];
+    const after = markRestOk(now, state, NOW + 5);
+    assert.deepEqual(now.map((item) => markStatus(after.marks[item.id], item)), ['fix', 'changed', 'ok', 'ok']);
+    assert.equal(after.marks['s.c'].at, NOW + 5);
+    assert.equal(after.marks['s.a'], state.marks['s.a']);
+  });
 });
 
 describe('buildExport', () => {
@@ -123,24 +205,50 @@ describe('buildExport', () => {
     { id: 't', items: [{ id: 't.a', he: 'ד' }] },
   ];
 
-  it('lists the marked entries in data order with their Hebrew, verdict, comment and time', () => {
-    let state = setMark(defaultReviewState(), 't.a', 'ok', '', NOW);
-    state = setMark(state, 's.b', 'fix', 'dagesh', NOW + 1);
+  it('lists the marked entries in data order with their Hebrew, verdict, status, comment, time and fingerprint', () => {
+    let state = markEntry(defaultReviewState(), sections[1].items[0], 'ok', '', NOW);
+    state = markEntry(state, sections[0].items[1], 'fix', 'dagesh', NOW + 1);
+    state = setMark(state, 's.c', 'fix', 'old', 3);
     const data = buildExport(state, sections, NOW + 2);
     assert.equal(data.app, 'ivrit-studio');
     assert.equal(data.kind, 'review');
-    assert.equal(data.version, 1);
+    assert.equal(data.version, 2);
     assert.equal(data.exportedAt, new Date(NOW + 2).toISOString());
     assert.deepEqual(data.marks, [
-      { id: 's.b', section: 's', he: 'ב', verdict: 'fix', comment: 'dagesh', at: NOW + 1 },
-      { id: 't.a', section: 't', he: 'ד', verdict: 'ok', comment: '', at: NOW },
+      { id: 's.b', section: 's', he: 'ב', verdict: 'fix', status: 'fix', comment: 'dagesh', at: NOW + 1, fp: entryFingerprint(sections[0].items[1]) },
+      { id: 's.c', section: 's', he: 'ג', verdict: 'fix', status: 'changed', comment: 'old', at: 3 },
+      { id: 't.a', section: 't', he: 'ד', verdict: 'ok', status: 'ok', comment: '', at: NOW, fp: entryFingerprint(sections[1].items[0]) },
     ]);
-    assert.deepEqual(data.summary, { total: 4, ok: 1, fix: 1, left: 2 });
+    assert.deepEqual(data.summary, { total: 4, ok: 1, fix: 1, changed: 1, left: 1 });
   });
 
   it('leaves out marks of entries that are no longer in the data', () => {
     const state = setMark(defaultReviewState(), 'gone.x', 'ok', '', NOW);
     assert.deepEqual(buildExport(state, sections, NOW).marks, []);
+  });
+});
+
+describe('verifiableIds', () => {
+  const sections = [{ id: 's', items }];
+
+  it('takes the correct marks of a version 2 file whose entry is unchanged since', () => {
+    let state = markEntry(defaultReviewState(), a, 'ok', '', NOW);
+    state = markEntry(state, b, 'ok', '', NOW);
+    state = markEntry(state, c, 'fix', 'x', NOW);
+    const file = buildExport(state, sections, NOW);
+    assert.deepEqual(verifiableIds(file, [{ id: 's', items: [a, { ...b, en: 'new' }, c, d] }]), ['s.a']);
+  });
+
+  it('takes the correct marks of a version 1 file whose Hebrew is unchanged since', () => {
+    const file = { app: 'ivrit-studio', kind: 'review', version: 1, marks: [
+      { id: 's.a', he: 'א', verdict: 'ok' }, { id: 's.b', he: 'ב', verdict: 'ok' }, { id: 's.c', he: 'א', verdict: 'fix' }, { id: 'gone.x', he: 'א', verdict: 'ok' },
+    ] };
+    assert.deepEqual(verifiableIds(file, sections), ['s.a']);
+  });
+
+  it('refuses a file that is not a review export', () => {
+    assert.throws(() => verifiableIds({ app: 'other' }, sections), /review/);
+    assert.throws(() => verifiableIds({ app: 'ivrit-studio', kind: 'review', version: 3, marks: [] }, sections), /version/);
   });
 });
 

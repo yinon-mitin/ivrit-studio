@@ -223,6 +223,20 @@ describe('phrases view and variants', () => {
     assert.deepEqual(validateSection(grouped).errors, []);
   });
 
+  it('accepts formsPlain for forms the entry has, and rejects one for a missing form or without Hebrew', () => {
+    const forms = { ms: 'אָדֹם', fs: 'אֲדֻמָּה' };
+    assert.deepEqual(validateSection(section({ items: [entry('red', { forms, formsPlain: { fs: 'אדומה' } })] })).errors, []);
+    assert.ok(hasError(validateSection(section({ items: [entry('red', { forms, formsPlain: 'אדומה' })] })), /countries\.red: formsPlain must be an object/));
+    assert.ok(hasError(validateSection(section({ items: [entry('red', { formsPlain: { fs: 'אדומה' } })] })), /countries\.red: formsPlain\.fs has no form/));
+    assert.ok(hasError(validateSection(section({ items: [entry('red', { forms, formsPlain: { mp: 'אדומים' } })] })), /countries\.red: formsPlain\.mp has no form/));
+    assert.ok(hasError(validateSection(section({ items: [entry('red', { forms, formsPlain: { fs: 'adoma' } })] })), /countries\.red: formsPlain\.fs has no Hebrew letter/));
+  });
+
+  it('rejects a plain spelling without Hebrew, on the entry or a related word', () => {
+    assert.ok(hasError(validateSection(section({ items: [entry('a', { plain: 'Tsarfat' })] })), /countries\.a: plain has no Hebrew letter/));
+    assert.ok(hasError(validateSection(section({ items: [entry('a', { related: [{ he: 'צָרְפָתִית', plain: '' }] })] })), /countries\.a: related plain has no Hebrew letter/));
+  });
+
   it('rejects variants outside the phrases view, where they would not be shown', () => {
     const report = validateSection(section({ groups: [{ id: 'say', title: { en: 'Say', ru: 'Сказать' } }], items: [pair()] }));
     assert.ok(hasError(report, /countries\.gar: variants need the phrases view/));

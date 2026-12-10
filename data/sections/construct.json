@@ -159,7 +159,7 @@
         "en": "A plural noun ending in -im (ים) loses the ם and keeps the י: yeladim → yaldey, said -ey, with a tsere (ֵ) before the י. The vowels inside the word may shorten as well. The rule follows the ending, whatever the gender. Only the first noun changes: the second stays plural, shkhenim.",
         "ru": "Существительное во множественном числе на -im (ים) теряет ם, остаётся י: yeladim → yaldey, читается -ey, перед י стоит цере (ֵ). Гласные внутри слова могут сократиться. Правило зависит от окончания, а не от рода. Меняется только первое слово: второе остаётся во множественном числе, shkhenim."
       },
-      "verified": false
+      "verified": true
     },
     {
       "id": "construct.khavrey-ha-kita",
@@ -194,7 +194,7 @@
           "ru": "книги"
         }
       ],
-      "verified": false
+      "verified": true
     },
     {
       "id": "construct.yemey-ha-shavua",
@@ -211,7 +211,7 @@
           "ru": "дни"
         }
       ],
-      "verified": false
+      "verified": true
     },
     {
       "id": "construct.khanut-sfarim",
@@ -232,7 +232,7 @@
         "en": "A noun that already ends in ת does not change: khanut stays khanut. The same goes for a feminine plural in -ot and for a noun with no -a or -im ending.",
         "ru": "Существительное, которое уже оканчивается на ת, не меняется: khanut остаётся khanut. Так же ведут себя женское множественное на -ot и слова без окончания -a или -im."
       },
-      "verified": false
+      "verified": true
     },
     {
       "id": "construct.morot-ha-ivrit",
@@ -249,7 +249,7 @@
           "ru": "учительницы"
         }
       ],
-      "verified": false
+      "verified": true
     },
     {
       "id": "construct.beit-ha-sefer",
@@ -270,7 +270,7 @@
         "en": "The ending does not change, but a few common words change inside: bayit becomes beit (beit sefer, beit kafe), layla becomes leil (leil Shabbat).",
         "ru": "Окончание не меняется, но несколько частых слов меняются внутри: bayit становится beit (beit sefer, beit kafe), layla — leil (leil Shabbat)."
       },
-      "verified": false
+      "verified": true
     },
     {
       "id": "construct.ha-mora-shel-ha-kita",

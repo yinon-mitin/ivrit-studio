@@ -5,19 +5,19 @@
   "view": "table",
   "nikudToggle": false,
   "items": [
-    {"id": "nikud.patah", "he": "בַּ", "translit": "ba", "en": "Patah", "ru": "Патах", "verified": false},
-    {"id": "nikud.kamatz", "he": "בָּ", "translit": "ba", "en": "Kamatz", "ru": "Камац", "verified": false},
+    {"id": "nikud.patah", "he": "בַּ", "translit": "ba", "en": "Patah", "ru": "Патах", "verified": true},
+    {"id": "nikud.kamatz", "he": "בָּ", "translit": "ba", "en": "Kamatz", "ru": "Камац", "verified": true},
     {"id": "nikud.hataf-patah", "he": "אֲ", "translit": "a", "en": "Hataf patah (only under alef, he, het, ayin)", "ru": "Хатаф патах (только под алеф, хе, хет, аин)", "verified": false},
-    {"id": "nikud.segol", "he": "בֶּ", "translit": "be", "en": "Segol", "ru": "Сеголь", "verified": false},
-    {"id": "nikud.tzere", "he": "בֵּ", "translit": "be", "en": "Tzere", "ru": "Цере", "verified": false},
+    {"id": "nikud.segol", "he": "בֶּ", "translit": "be", "en": "Segol", "ru": "Сеголь", "verified": true},
+    {"id": "nikud.tzere", "he": "בֵּ", "translit": "be", "en": "Tzere", "ru": "Цере", "verified": true},
     {"id": "nikud.hataf-segol", "he": "אֱ", "translit": "e", "en": "Hataf segol (only under alef, he, het, ayin)", "ru": "Хатаф сеголь (только под алеф, хе, хет, аин)", "verified": false},
-    {"id": "nikud.hirik", "he": "בִּ", "translit": "bi", "en": "Hirik", "ru": "Хирик", "verified": false},
-    {"id": "nikud.hirik-male", "he": "בִּי", "translit": "bi", "en": "Hirik male", "ru": "Хирик малэ", "verified": false},
-    {"id": "nikud.holam", "he": "בֹּ", "translit": "bo", "en": "Holam", "ru": "Холам", "verified": false},
-    {"id": "nikud.holam-male", "he": "בּוֹ", "translit": "bo", "en": "Holam male", "ru": "Холам малэ", "verified": false},
+    {"id": "nikud.hirik", "he": "בִּ", "translit": "bi", "en": "Hirik", "ru": "Хирик", "verified": true},
+    {"id": "nikud.hirik-male", "he": "בִּי", "translit": "bi", "en": "Hirik male", "ru": "Хирик малэ", "verified": true},
+    {"id": "nikud.holam", "he": "בֹּ", "translit": "bo", "en": "Holam", "ru": "Холам", "verified": true},
+    {"id": "nikud.holam-male", "he": "בּוֹ", "translit": "bo", "en": "Holam male", "ru": "Холам малэ", "verified": true},
     {"id": "nikud.hataf-kamatz", "he": "אֳ", "translit": "o", "en": "Hataf kamatz (only under alef, he, het, ayin)", "ru": "Хатаф камац (только под алеф, хе, хет, аин)", "verified": false},
     {"id": "nikud.kubutz", "he": "בֻּ", "translit": "bu", "en": "Kubutz", "ru": "Кубуц", "verified": false},
-    {"id": "nikud.shuruk", "he": "בּוּ", "translit": "bu", "en": "Shuruk", "ru": "Шурук", "verified": false},
-    {"id": "nikud.sheva", "he": "בְּ", "translit": "b’ / be", "en": "Sheva", "ru": "Шва", "verified": false}
+    {"id": "nikud.shuruk", "he": "בּוּ", "translit": "bu", "en": "Shuruk", "ru": "Шурук", "verified": true},
+    {"id": "nikud.sheva", "he": "בְּ", "translit": "b’ / be", "en": "Sheva", "ru": "Шва", "verified": true}
   ]
 }

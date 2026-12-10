@@ -5,10 +5,10 @@
   "view": "list",
   "nikudToggle": true,
   "items": [
-    {"id": "gender-number.zakhar", "he": "זָכָר", "translit": "Zakhar", "en": "masculine", "ru": "мужской род", "verified": false},
-    {"id": "gender-number.nekeva", "he": "נְקֵבָה", "translit": "Nekeva", "en": "feminine", "ru": "женский род", "verified": false},
-    {"id": "gender-number.yakhid", "he": "יָחִיד", "translit": "Yakhid", "en": "singular", "ru": "единственное число", "verified": false},
-    {"id": "gender-number.rabim", "he": "רַבִּים", "translit": "Rabim", "en": "plural", "ru": "множественное число", "verified": false},
-    {"id": "gender-number.talmid", "he": "תַּלְמִיד", "translit": "Talmid", "en": "student", "ru": "ученик", "forms": {"ms": "תַּלְמִיד", "fs": "תַּלְמִידָה", "mp": "תַּלְמִידִים", "fp": "תַּלְמִידוֹת"}, "related": [{"he": "תַּלְמִידָה", "translit": "Talmida", "en": "student (f.)", "ru": "ученица"}, {"he": "תַּלְמִידִים", "translit": "Talmidim", "en": "students (m.)", "ru": "ученики"}, {"he": "תַּלְמִידוֹת", "translit": "Talmidot", "en": "students (f.)", "ru": "ученицы"}], "verified": false}
+    {"id": "gender-number.zakhar", "he": "זָכָר", "translit": "Zakhar", "en": "masculine", "ru": "мужской род", "verified": true},
+    {"id": "gender-number.nekeva", "he": "נְקֵבָה", "translit": "Nekeva", "en": "feminine", "ru": "женский род", "verified": true},
+    {"id": "gender-number.yakhid", "he": "יָחִיד", "translit": "Yakhid", "en": "singular", "ru": "единственное число", "verified": true},
+    {"id": "gender-number.rabim", "he": "רַבִּים", "translit": "Rabim", "en": "plural", "ru": "множественное число", "verified": true},
+    {"id": "gender-number.talmid", "he": "תַּלְמִיד", "translit": "Talmid", "en": "student", "ru": "ученик", "forms": {"ms": "תַּלְמִיד", "fs": "תַּלְמִידָה", "mp": "תַּלְמִידִים", "fp": "תַּלְמִידוֹת"}, "related": [{"he": "תַּלְמִידָה", "translit": "Talmida", "en": "student (f.)", "ru": "ученица"}, {"he": "תַּלְמִידִים", "translit": "Talmidim", "en": "students (m.)", "ru": "ученики"}, {"he": "תַּלְמִידוֹת", "translit": "Talmidot", "en": "students (f.)", "ru": "ученицы"}], "verified": true}
   ]
 }

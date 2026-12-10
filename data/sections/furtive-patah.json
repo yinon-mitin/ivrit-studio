@@ -11,12 +11,12 @@
   ],
   "items": [
     {"id": "furtive-patah.kh", "he": "וּחַ", "translit": "-uakh", "en": "Final kh with patah: the a comes first, then kh", "ru": "Конечная «х» с патахом: сначала «а», потом «х»", "group": "rule", "note": {"en": "After the sound u, o, e or i, a final ח is marked with a patah, called “furtive”. It tells the reader to say a before the ח, not after it: luakh is lu-akh, not lu-kha.", "ru": "После звуков u, o, e или i под конечной ח ставят патах, его называют патах гануву («вороватый»). Он говорит, что «а» произносится перед ח, а не после: luakh читается lu-akh, а не lu-kha."}, "verified": false},
-    {"id": "furtive-patah.luakh", "he": "לוּחַ שָׁנָה", "translit": "Luakh shana", "en": "calendar", "ru": "календарь", "group": "words", "related": [{"he": "לוּחַ", "translit": "Luakh", "en": "board, table, schedule", "ru": "доска, таблица, расписание"}], "verified": false},
-    {"id": "furtive-patah.ruakh", "he": "רוּחַ", "translit": "Ruakh", "en": "wind; spirit", "ru": "ветер; дух", "group": "words", "verified": false},
-    {"id": "furtive-patah.maftekha", "he": "מַפְתֵּחַ", "translit": "Mafte'akh", "en": "key", "ru": "ключ", "group": "words", "verified": false},
-    {"id": "furtive-patah.tapuakh", "he": "תַּפּוּחַ", "translit": "Tapuakh", "en": "apple", "ru": "яблоко", "group": "words", "note": {"en": "Patuakh, “open”, follows the same rule (see With a courier).", "ru": "Patuakh, «открыт», читается по тому же правилу (см. «С курьером»)."}, "verified": false},
-    {"id": "furtive-patah.shome-a", "he": "שׁוֹמֵעַ", "translit": "Shome'a", "en": "hears, listens (m.)", "ru": "слышит, слушает (м.)", "group": "words", "verified": false},
-    {"id": "furtive-patah.yode-a", "he": "יוֹדֵעַ", "translit": "Yode'a", "en": "knows (m.)", "ru": "знает (м.)", "group": "words", "verified": false},
-    {"id": "furtive-patah.same-akh", "he": "שָׂמֵחַ", "translit": "Same'akh", "en": "happy (m.)", "ru": "радостный, довольный (м.)", "group": "words", "note": {"en": "Read same-akh, not same-kha: the patah comes first (see the rule above).", "ru": "Читается same-akh, а не same-kha: сначала патах (см. правило выше)."}, "verified": false}
+    {"id": "furtive-patah.luakh", "he": "לוּחַ שָׁנָה", "translit": "Luakh shana", "en": "calendar", "ru": "календарь", "group": "words", "related": [{"he": "לוּחַ", "translit": "Luakh", "en": "board, table, schedule", "ru": "доска, таблица, расписание"}], "verified": true},
+    {"id": "furtive-patah.ruakh", "he": "רוּחַ", "translit": "Ruakh", "en": "wind; spirit", "ru": "ветер; дух", "group": "words", "verified": true},
+    {"id": "furtive-patah.maftekha", "he": "מַפְתֵּחַ", "translit": "Mafte'akh", "en": "key", "ru": "ключ", "group": "words", "verified": true},
+    {"id": "furtive-patah.tapuakh", "he": "תַּפּוּחַ", "translit": "Tapuakh", "en": "apple", "ru": "яблоко", "group": "words", "note": {"en": "Patuakh, “open”, follows the same rule (see With a courier).", "ru": "Patuakh, «открыт», читается по тому же правилу (см. «С курьером»)."}, "verified": true},
+    {"id": "furtive-patah.shome-a", "he": "שׁוֹמֵעַ", "translit": "Shome'a", "en": "hears, listens (m.)", "ru": "слышит, слушает (м.)", "group": "words", "verified": true},
+    {"id": "furtive-patah.yode-a", "he": "יוֹדֵעַ", "translit": "Yode'a", "en": "knows (m.)", "ru": "знает (м.)", "group": "words", "verified": true},
+    {"id": "furtive-patah.same-akh", "he": "שָׂמֵחַ", "translit": "Same'akh", "en": "happy (m.)", "ru": "радостный, довольный (м.)", "group": "words", "note": {"en": "Read same-akh, not same-kha: the patah comes first (see the rule above).", "ru": "Читается same-akh, а не same-kha: сначала патах (см. правило выше)."}, "verified": true}
   ]
 }

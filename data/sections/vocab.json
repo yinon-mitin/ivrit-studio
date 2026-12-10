@@ -5,14 +5,14 @@
   "view": "list",
   "nikudToggle": true,
   "items": [
-    {"id": "vocab.eretz", "he": "אֶרֶץ", "translit": "Eretz", "en": "country", "ru": "страна", "related": [{"he": "אֲרָצוֹת", "translit": "Aratzot", "en": "countries", "ru": "страны"}], "verified": false},
-    {"id": "vocab.safa", "he": "שָׂפָה", "translit": "Safa", "en": "language", "ru": "язык", "related": [{"he": "שָׂפוֹת", "translit": "Safot", "en": "languages", "ru": "языки"}], "verified": false},
-    {"id": "vocab.khala", "he": "חַלָּה", "translit": "Khala", "en": "challah", "ru": "хала", "related": [{"he": "חַלּוֹת", "translit": "Khalot", "en": "challahs", "ru": "халы"}], "verified": false},
-    {"id": "vocab.student", "he": "סְטוּדֶנְט", "translit": "Student", "en": "student", "ru": "студент", "verified": false},
-    {"id": "vocab.university", "he": "אוּנִיבֶרְסִיטָה", "translit": "Universita", "en": "university", "ru": "университет", "verified": false},
-    {"id": "vocab.matematika", "he": "מַתֵּמָטִיקָה", "translit": "Matematika", "en": "mathematics", "ru": "математика", "verified": false},
-    {"id": "vocab.profesor", "he": "הַפְּרוֹפֶסוֹר", "translit": "Ha-profesor", "en": "the professor", "ru": "профессор", "verified": false},
-    {"id": "vocab.studentim", "he": "הַסְטוּדֶנְטִים", "translit": "Ha-studentim", "en": "the students", "ru": "студенты", "verified": false},
-    {"id": "vocab.misparim", "he": "הַמִּסְפָּרִים", "translit": "Ha-misparim", "en": "the numbers", "ru": "числа", "verified": false}
+    {"id": "vocab.eretz", "he": "אֶרֶץ", "translit": "Eretz", "en": "country", "ru": "страна", "related": [{"he": "אֲרָצוֹת", "translit": "Aratzot", "en": "countries", "ru": "страны"}], "verified": true},
+    {"id": "vocab.safa", "he": "שָׂפָה", "translit": "Safa", "en": "language", "ru": "язык", "related": [{"he": "שָׂפוֹת", "translit": "Safot", "en": "languages", "ru": "языки"}], "verified": true},
+    {"id": "vocab.khala", "he": "חַלָּה", "translit": "Khala", "en": "challah", "ru": "хала", "related": [{"he": "חַלּוֹת", "translit": "Khalot", "en": "challahs", "ru": "халы"}], "verified": true},
+    {"id": "vocab.student", "he": "סְטוּדֶנְט", "translit": "Student", "en": "student", "ru": "студент", "verified": true},
+    {"id": "vocab.university", "he": "אוּנִיבֶרְסִיטָה", "translit": "Universita", "en": "university", "ru": "университет", "verified": true},
+    {"id": "vocab.matematika", "he": "מַתֵּמָטִיקָה", "translit": "Matematika", "en": "mathematics", "ru": "математика", "verified": true},
+    {"id": "vocab.profesor", "he": "הַפְּרוֹפֶסוֹר", "translit": "Ha-profesor", "en": "the professor", "ru": "профессор", "verified": true},
+    {"id": "vocab.studentim", "he": "הַסְטוּדֶנְטִים", "translit": "Ha-studentim", "en": "the students", "ru": "студенты", "verified": true},
+    {"id": "vocab.misparim", "he": "הַמִּסְפָּרִים", "translit": "Ha-misparim", "en": "the numbers", "ru": "числа", "verified": true}
   ]
 }

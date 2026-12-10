@@ -11,6 +11,10 @@ Plan: approved 2026-12-10 (`~/.claude/plans/fancy-waddling-chipmunk-…md`). Fil
 - [x] C6 `scripts/review-verify.mjs` (dry run by default)
 - [x] D1–D4 content (1075 → 1082 entries; `plain` 98 → 140; 54 forms with `formsPlain`)
 
+## Round 2 (done 2026-12-10)
+- [x] `seen` in the review state and export; "Load a report"; queue `#/review/todo` (changed + new); "Mark the entries seen last time without a mark as correct"
+- [x] `~/Downloads/ivrit-review-round-1-for-import.json`: her round-1 marks plus the 1043 entries that existed then (without Alphabet). After loading it: 11 correct · 131 to check again · queue 139 (131 changed + 8 new) · 901 seen without a mark.
+
 ## Expected on her device after deploy
 11 correct · 0 to fix · 131 to check again · 940 not checked (1082).
 

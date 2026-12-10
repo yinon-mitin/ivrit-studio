@@ -154,10 +154,13 @@ test('at the end of a section the rest can be marked correct at once, without to
 });
 
 test('a later round: an earlier report is loaded, the queue holds what changed and what is new, and what was seen is confirmed at once', async ({ page }) => {
-  const sec = sections.find((s) => s.items.length >= 3 && s.items.every((item) => !item.verified));
+  // The data with nothing verified yet, so the round does not depend on what the real data has verified.
+  const fresh = sections.map((s) => ({ ...s, items: s.items.map((item) => ({ ...item, verified: false })) }));
+  await page.route('**/data/sections/*.json', (route) => route.fulfill({ json: fresh.find((s) => route.request().url().endsWith(`/${s.id}.json`)) }));
+  const sec = fresh.find((s) => s.items.length >= 3);
   const seen = sec.items.slice(0, -1).map((item) => item.id);
   // Never seen and not verified yet: new to the teacher.
-  const unseen = sections.flatMap((s) => s.items).filter((item) => !seen.includes(item.id) && !item.verified).length;
+  const unseen = fresh.flatMap((s) => s.items).filter((item) => !seen.includes(item.id) && !item.verified).length;
   const report = { app: 'ivrit-studio', kind: 'review', version: 2, marks: [{ id: sec.items[0].id, verdict: 'fix', comment: 'omit', at: 1 }], seen };
   await open(page, '#/review');
   await page.locator('.review-round input[type="file"]').setInputFiles({ name: 'report.json', mimeType: 'application/json', buffer: Buffer.from(JSON.stringify(report)) });
